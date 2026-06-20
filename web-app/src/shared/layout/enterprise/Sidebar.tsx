@@ -33,6 +33,19 @@ export function Sidebar() {
                 return [...prev, id];
             } else {
                 return prev.filter(m => m !== id);
+    const { user } = useUser();
+    const pathname = usePathname();
+    const [isCollapsed, setIsCollapsed] = useState(false);
+    const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
+
+    const toggleMenu = (id: string) => {
+        setExpandedMenus(prev => {
+            const isExpanding = !prev.includes(id);
+            if (isExpanding) {
+                setIsCollapsed(false);
+                return [...prev, id];
+            } else {
+                return prev.filter(m => m !== id);
             }
         });
     };
@@ -42,19 +55,6 @@ export function Sidebar() {
     // ✅ DEFINICIÓN COMPLETA DE NAVEGACIÓN (300+ líneas de estructura)
     const navConfig = useMemo(() => [
         {
-            id: "principal",
-            label: "Principal",
-            icon: LayoutDashboard,
-            color: "#BC13FE",
-            permission: { module: "dashboard", action: "dashboard.view" },
-            items: [
-                { label: "Panel Principal", href: "/principal/analisis", icon: LayoutDashboard },
-                { label: "Global (Consolidado)", href: "/principal/global", icon: Globe },
-                { label: "Empresa (Individual)", href: "/principal/individual", icon: Activity },
-                { label: "Consolidación", href: "/principal/consolidacion", icon: Layers },
-                { label: "Reporting Ejecutivo", href: "/reporting", icon: FileText },
-            ]
-        },        {
             id: "operativa",
             label: "Operativa",
             icon: Box,
@@ -70,67 +70,6 @@ export function Sidebar() {
             ]
         },
         {
-            id: "tesoreria",
-            label: "Tesorería",
-            icon: Landmark,
-            color: "#C448FA",
-            permission: { module: "treasury", action: "treasury.view" },
-            items: [
-                { label: "Posición Global", href: "/tesoreria", icon: Wallet, exact: true },
-                { label: "Bancos", href: "/tesoreria/bancos", icon: Landmark },
-                { label: "Previsiones", href: "/tesoreria/previsiones", icon: TrendingUp },
-                { label: "Cash Pooling", href: "/tesoreria/cash-pooling", icon: RefreshCw },
-                { label: "Deuda & Financiación", href: "/tesoreria/deuda-financiacion", icon: CreditCard },
-                { label: "Gestión de Riesgos", href: "/tesoreria/riesgos", icon: ShieldAlert },
-                { label: "Configuración", href: "/tesoreria/configuracion", icon: Settings },
-            ]
-        },        {
-            id: "capital-circulante",
-            label: "Capital Circulante",
-            icon: Briefcase,
-            color: "#C448FA",
-            permission: { module: "working_capital", action: "working_capital.view" },
-            items: [
-                { label: "Dashboard", href: "/capital-circulante", icon: Activity, exact: true },
-                { label: "Clientes", href: "/capital-circulante/clientes", icon: Users },
-                { label: "Proveedores", href: "/capital-circulante/proveedores", icon: Users },
-                { label: "Aging / Antigüedad", href: "/capital-circulante/aging", icon: History },
-                { label: "Incidencias & Disputas", href: "/capital-circulante/incidencias", icon: AlertTriangle },
-                { label: "Previsión Circulante", href: "/capital-circulante/prevision", icon: TrendingUp },
-                { label: "Configuración", href: "/capital-circulante/configuracion", icon: Settings },
-            ]
-        },
-        {
-            id: "fiscalidad-compliance",
-            label: "Fiscalidad & Compliance",
-            icon: ShieldCheck,
-            color: "#FFD700",
-            permission: { module: "fiscal", action: "fiscal.view" },
-            items: [
-                { label: "Calendario Fiscal", href: "/fiscalidad-compliance/calendar", icon: Calendar },
-                { label: "IVA / IGIC", href: "/fiscalidad-compliance/tax/vat", icon: FileText },
-                { label: "Retenciones", href: "/fiscalidad-compliance/tax/withholdings", icon: FileText },
-                { label: "Modelos & Declaraciones", href: "/fiscalidad-compliance/tax/models", icon: FileSpreadsheet },
-                { label: "SII / SII-IGIC", href: "/fiscalidad-compliance/tax/sii", icon: Cpu },
-                { label: "Validación NIF/VAT", href: "/fiscalidad-compliance/validation", icon: BadgeCheck },
-                { label: "Archivo Legal", href: "/fiscalidad-compliance/archive", icon: Box },
-            ]
-        },
-        {
-            id: "cierre-auditoria",
-            label: "Cierre & Auditoría",
-            icon: Search,
-            color: "#00FFCC",
-            permission: { module: "audit", action: "audit.view" },
-            items: [
-                { label: "Checklist de Cierre", href: "/cierre-auditoria/checklist", icon: CheckSquare },
-                { label: "Evidencias", href: "/cierre-auditoria/evidence", icon: FileText },
-                { label: "Bitácora Operativa", href: "/cierre-auditoria/log", icon: History },
-                { label: "Certificación de Saldos", href: "/cierre-auditoria/certification", icon: ShieldCheck },
-                { label: "Auditoría Interna", href: "/cierre-auditoria/audit", icon: Search },
-            ]
-        },
-        {
             id: "gobierno-maestros",
             label: "Gobierno & Maestros",
             icon: Landmark,
@@ -139,45 +78,9 @@ export function Sidebar() {
             items: [
                 { label: "Visión General", href: "/gobierno-maestros", icon: ShieldCheck, exact: true },
                 { label: "Estructura del Grupo", href: "/gobierno-maestros/empresa", icon: Building2, permission: { module: "governance", action: "companies.manage" } },
-                { label: "Entidades Financieras", href: "/gobierno-maestros/entidades", icon: Landmark },
-                { label: "Inventario Maestro", href: "/gobierno-maestros/productos", icon: Layers },
-                { label: "Cuentas Bancarias", href: "/gobierno-maestros/productos?type=BANK_ACCOUNT", icon: Landmark },
-                { label: "Financiación & Deuda", href: "/gobierno-maestros/productos?type=LOAN", icon: TrendingUp },
-                { label: "Tarjetas Corporativas", href: "/gobierno-maestros/productos?type=CARD", icon: CreditCard },
-                { label: "Garantías & Avales", href: "/gobierno-maestros/productos?type=ShieldCheck", icon: ShieldCheck },
-                { label: "Límites & Alertas", href: "/gobierno-maestros/gestion-riesgos", icon: AlertTriangle },
-                { label: "Integraciones", href: "/gobierno-maestros/integrations", icon: Cable },
-                { label: "Auditoría Financiera", href: "/gobierno-maestros/audit", icon: History },
                 { label: "Usuarios", href: "/gobierno-maestros/users", icon: Users, permission: { module: "users", action: "users.view" } },
                 { label: "Automatización", href: "/gobierno-maestros/automation", icon: Zap, permission: { module: "automation", action: "automation.view" } },
-                { label: "Consumo FinOps", href: "/gobierno-maestros/finops", icon: Coins, permission: { module: "automation", action: "automation.view" } },
                 { label: "Roles y Permisos", href: "/gobierno-maestros/roles-permisos", icon: ShieldAlert, permission: { module: "admin", action: "users.manage" } },
-            ]
-        },
-        {
-            id: "lyntra-ia",
-            label: "Lyntra IA",
-            icon: Sparkles,
-            color: "#FF00FF",
-            permission: { module: "system", action: "system.root" },
-            items: [
-                { label: "Chat Conversacional", href: "/lyntra-ia/chat", icon: MessageSquare },
-                { label: "Brain Terminal", href: "/lyntra-ia/queries", icon: Cpu },
-                { label: "Alertas Predictivas", href: "/lyntra-ia/predictive-alerts", icon: Zap },
-                { label: "Generador de Reportes", href: "/lyntra-ia/report-generation", icon: PieChart },
-            ]
-        },
-        {
-            id: "plataforma-devops",
-            label: "Plataforma & DevOps",
-            icon: Server,
-            color: "#00E0FF",
-            permission: { module: "system", action: "system.root" },
-            items: [
-                { label: "Lifecycle & Tenants", href: "/plataforma-devops", icon: Database, exact: true },
-                { label: "Billing & Suscripciones", href: "/plataforma-devops/billing", icon: Coins },
-                { label: "Security & Hardening", href: "/plataforma-devops/security", icon: ShieldCheck },
-                { label: "System Health & SRE", href: "/plataforma-devops/health", icon: ActivitySquare }
             ]
         }
     ], []);
