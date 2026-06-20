@@ -33,26 +33,12 @@ export function Sidebar() {
                 return [...prev, id];
             } else {
                 return prev.filter(m => m !== id);
-    const { user } = useUser();
-    const pathname = usePathname();
-    const [isCollapsed, setIsCollapsed] = useState(false);
-    const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
-
-    const toggleMenu = (id: string) => {
-        setExpandedMenus(prev => {
-            const isExpanding = !prev.includes(id);
-            if (isExpanding) {
-                setIsCollapsed(false);
-                return [...prev, id];
-            } else {
-                return prev.filter(m => m !== id);
             }
         });
     };
 
     const isExpanded = (id: string) => expandedMenus.includes(id);
 
-    // ✅ DEFINICIÓN COMPLETA DE NAVEGACIÓN (300+ líneas de estructura)
     const navConfig = useMemo(() => [
         {
             id: "operativa",
@@ -74,7 +60,7 @@ export function Sidebar() {
             label: "Gobierno & Maestros",
             icon: Landmark,
             color: "#FF5F1F",
-            permission: { module: "admin", action: "users.manage" }, // Access to governance
+            permission: { module: "admin", action: "users.manage" },
             items: [
                 { label: "Visión General", href: "/gobierno-maestros", icon: ShieldCheck, exact: true },
                 { label: "Estructura del Grupo", href: "/gobierno-maestros/empresa", icon: Building2, permission: { module: "governance", action: "companies.manage" } },
@@ -85,7 +71,6 @@ export function Sidebar() {
         }
     ], []);
 
-    // ✅ AUTO-EXPANSIÓN BASADA EN RUTA
     React.useEffect(() => {
         const currentSection = navConfig.find(section =>
             section.items.some(item => pathname.startsWith(item.href))
@@ -100,19 +85,17 @@ export function Sidebar() {
             "h-screen bg-sidebar/80 backdrop-blur-xl border-r border-sidebar-border flex flex-col transition-all duration-500 relative z-[100] shadow-2xl overflow-hidden",
             isCollapsed ? "w-20" : "w-64"
         )}>
-            {/* Ambient Background Glow */}
             <div className="absolute inset-0 pointer-events-none opacity-20">
                 <div className="absolute top-[-10%] left-[-10%] w-[120%] h-[40%] bg-primary/10 blur-[100px] rounded-full" />
                 <div className="absolute bottom-[-10%] right-[-10%] w-[120%] h-[40%] bg-accent/5 blur-[100px] rounded-full" />
             </div>
 
-            {/* Toggle Button */}
             <button 
                 onClick={() => {
                     const nextCollapsed = !isCollapsed;
                     setIsCollapsed(nextCollapsed);
                     if (nextCollapsed) {
-                        setExpandedMenus([]); // Limpieza total al plegar manualmente
+                        setExpandedMenus([]);
                     }
                 }} 
                 className="absolute -right-3 top-12 h-6 w-6 rounded-full bg-primary border border-white/20 flex items-center justify-center text-primary-foreground z-[60] hover:scale-110 transition-transform"
@@ -120,20 +103,16 @@ export function Sidebar() {
                 {isCollapsed ? <ChevronRight size={12} strokeWidth={3} /> : <ChevronLeft size={12} strokeWidth={3} />}
             </button>
 
-            {/* Header: Logo */}
             <div className={cn("pt-8 px-6 mb-8 flex flex-col items-center transition-all", isCollapsed ? "px-0" : "items-start")}>
                 <Logo size={isCollapsed ? 32 : 48} withText={!isCollapsed} />
             </div>
 
-            {/* Main Navigation */}
             <nav className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-3 space-y-2 pb-24 relative z-10 custom-scrollbar">
                 {navConfig.map((section: any) => {
-                    // 1. Check if section itself is visible
                     if (section.permission && !hasPermission(user, section.permission.module, section.permission.action)) {
                         return null;
                     }
 
-                    // 2. Filter internal items
                     const filteredItems = section.items.filter((item: any) => {
                         if (item.permission) {
                             return hasPermission(user, item.permission.module, item.permission.action);
@@ -146,7 +125,6 @@ export function Sidebar() {
                     return (
                         <div key={section.id} className="space-y-1">
                             {isCollapsed ? (
-                                /* ✅ MODO COLAPSADO: Click expands sidebar and menu */
                                 <div 
                                     onClick={() => toggleMenu(section.id)}
                                     className={cn(
@@ -157,7 +135,6 @@ export function Sidebar() {
                                     <section.icon size={22} strokeWidth={2.5} style={{ color: section.color }} className="group-hover:scale-110 transition-transform" />
                                 </div>
                             ) : (
-                                /* ✅ MODO EXPANDIDO: Árbol de navegación tradicional */
                                 <>
                                     <SidebarItem
                                         id={section.id}
@@ -194,10 +171,9 @@ export function Sidebar() {
                 })}
             </nav>
 
-            {/* Sticky Configuration Button */}
             <div className="absolute bottom-0 left-0 w-full p-4 bg-sidebar/95 backdrop-blur-md border-t border-primary/30 z-50 shadow-[0_-10px_20px_rgba(124,92,252,0.1)]">
                 <Link
-                href="/configuracion"
+                    href="/configuracion"
                     className={cn(
                         "flex items-center group relative h-12 rounded-xl transition-all duration-300 w-full overflow-hidden shadow-lg shadow-black/20",
                         "bg-primary text-primary-foreground hover:scale-[1.02] active:scale-95 hover:shadow-primary/30",
