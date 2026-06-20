@@ -1,0 +1,5 @@
+CODEx QUICKSTART (cuando tengas el repo de código)
+- Entra en la carpeta del repo en terminal.
+- Ejecuta: codex
+- Pídele que empiece por: docs/PRD.md, docs/ARCHITECTURE.md, docs/DATA_MODEL.md
+- Trabaja por PRs pequeños: 1 módulo o 1 riesgo por PR.

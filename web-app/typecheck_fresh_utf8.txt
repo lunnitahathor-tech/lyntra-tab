@@ -1,0 +1,88 @@
+﻿
+> lyntra-web@0.1.0 typecheck
+> tsc --noEmit --project tsconfig.json
+
+node.exe : C:\Users\eliza\On
+eDrive\Escritorio\treasury-o
+s\web-app\node_modules\types
+cript\lib\_tsc.js:123168
+En línea: 1 Carácter: 1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~
+    + CategoryInfo          
+    : NotSpecified: (C:\Us  
+  ers\eliza\...\_tsc.js:1   
+ 23168:String) [], Remot    
+eException
+    + FullyQualifiedErrorId 
+    : NativeCommandError
+ 
+      throw e;
+      ^
+
+RangeError: Maximum call 
+stack size exceeded
+    at 
+getTypeFromUnionTypeNode (C:
+\Users\eliza\OneDrive\Escrit
+orio\treasury-os\web-app\nod
+e_modules\typescript\lib\_ts
+c.js:61545:36)
+    at 
+getTypeFromTypeNodeWorker (C
+:\Users\eliza\OneDrive\Escri
+torio\treasury-os\web-app\no
+de_modules\typescript\lib\_t
+sc.js:63152:16)
+    at getTypeFromTypeNode (
+C:\Users\eliza\OneDrive\Escr
+itorio\treasury-os\web-app\n
+ode_modules\typescript\lib\_
+tsc.js:63101:41)
+    at tryGetTypeFromEffecti
+veTypeNode (C:\Users\eliza\O
+neDrive\Escritorio\treasury-
+os\web-app\node_modules\type
+script\lib\_tsc.js:56527:14)
+    at getTypeForVariableLik
+eDeclaration (C:\Users\eliza
+\OneDrive\Escritorio\treasur
+y-os\web-app\node_modules\ty
+pescript\lib\_tsc.js:55962:2
+6)
+    at getWidenedTypeForVari
+ableLikeDeclaration (C:\User
+s\eliza\OneDrive\Escritorio\
+treasury-os\web-app\node_mod
+ules\typescript\lib\_tsc.js:
+56465:48)
+    at getTypeOfVariableOrPa
+rameterOrPropertyWorker (C:\
+Users\eliza\OneDrive\Escrito
+rio\treasury-os\web-app\node
+_modules\typescript\lib\_tsc
+.js:56610:14)
+    at getTypeOfVariableOrPa
+rameterOrProperty (C:\Users\
+eliza\OneDrive\Escritorio\tr
+easury-os\web-app\node_modul
+es\typescript\lib\_tsc.js:56
+546:20)
+    at getTypeOfSymbol (C:\U
+sers\eliza\OneDrive\Escritor
+io\treasury-os\web-app\node_
+modules\typescript\lib\_tsc.
+js:56872:14)
+    at 
+getTypeOfInstantiatedSymbol 
+(C:\Users\eliza\OneDrive\Esc
+ritorio\treasury-os\web-app\
+node_modules\typescript\lib\
+_tsc.js:56799:56)
+
+Node.js v24.14.0

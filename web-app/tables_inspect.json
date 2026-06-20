@@ -1,0 +1,85 @@
+{
+  "bank_transactions": {
+    "msg": "Empty"
+  },
+  "eth_bank_transactions": {
+    "columns": [
+      "id",
+      "company_id",
+      "product_id",
+      "amount",
+      "description",
+      "posted_at",
+      "created_at"
+    ],
+    "sample": {
+      "id": "074c576e-55df-4af3-bd9c-29f2d1932286",
+      "company_id": "4d50e78a-2719-45d1-b595-fe0b3031f818",
+      "product_id": "a7b001b3-85ed-47d5-9df4-6d2216c3d3d1",
+      "amount": -1200,
+      "description": "Alquiler Oficinas Centrales",
+      "posted_at": "2026-02-16",
+      "created_at": "2026-02-18T22:24:07.475873+00:00"
+    }
+  },
+  "eth_bank_accounts": {
+    "msg": "Empty"
+  },
+  "eth_bank_products": {
+    "columns": [
+      "id",
+      "company_id",
+      "name",
+      "bank_name",
+      "iban",
+      "iban_norm",
+      "currency",
+      "product_type",
+      "current_balance",
+      "is_active",
+      "updated_at",
+      "type",
+      "created_at",
+      "credit_limit",
+      "interest_rate",
+      "rate_type",
+      "maturity_date",
+      "is_eligible_for_pool"
+    ],
+    "sample": {
+      "id": "a7b001b3-85ed-47d5-9df4-6d2216c3d3d1",
+      "company_id": "4d50e78a-2719-45d1-b595-fe0b3031f818",
+      "name": "Caja Operativa",
+      "bank_name": "BBVA",
+      "iban": "ES4001820000111122223333",
+      "iban_norm": "ES4001820000111122223333",
+      "currency": "EUR",
+      "product_type": "account",
+      "current_balance": 125500.5,
+      "is_active": true,
+      "updated_at": "2026-02-18T22:24:07.475873+00:00",
+      "type": "Corriente",
+      "created_at": "2026-02-22T21:47:38.056869+00:00",
+      "credit_limit": 0,
+      "interest_rate": null,
+      "rate_type": "VARIABLE",
+      "maturity_date": null,
+      "is_eligible_for_pool": true
+    }
+  },
+  "eth_banks": {
+    "msg": "Empty"
+  },
+  "cash_balances": {
+    "msg": "Empty"
+  },
+  "eth_account_balances": {
+    "error": "Could not find the table 'public.eth_account_balances' in the schema cache"
+  },
+  "bank_movements": {
+    "error": "Could not find the table 'public.bank_movements' in the schema cache"
+  },
+  "eth_bank_movements": {
+    "error": "Could not find the table 'public.eth_bank_movements' in the schema cache"
+  }
+}

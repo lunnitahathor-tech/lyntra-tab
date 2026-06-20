@@ -1,0 +1,503 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Layout & Global */
+  --color-background: var(--bg-app);
+  --color-foreground: var(--text-primary);
+  
+  /* Semantic Text */
+  --color-prim: var(--text-primary);
+  --color-sec: var(--text-secondary);
+  --color-tert: var(--text-tertiary);
+  --color-mut: var(--text-muted);
+  --color-hint: var(--text-hint);
+  
+  /* Surfaces & Cards (Shadcn Compatible) */
+  --color-surf: var(--bg-surface);
+  --color-surf-2: var(--bg-surface-2);
+  --color-card: var(--bg-card);
+  --color-card-bg: var(--bg-card);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-surface);
+  --color-popover-foreground: var(--text-primary);
+  --color-muted: var(--bg-surface-2);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--bg-accent-soft);
+  --color-accent-foreground: var(--accent-primary);
+  
+  /* Sidebar */
+  --color-sidebar: var(--bg-sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  
+  /* Form Elements */
+  --color-input: var(--bg-input);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-ring: var(--focus-ring);
+  
+  /* Brand / Accents */
+  --color-primary: var(--accent-primary);
+  --color-primary-foreground: var(--text-on-accent);
+  
+  /* States */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--danger);
+  --color-info: var(--info);
+  
+  /* Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* ═══════════════════════════════════════════
+     LYNTRA OS — SEMANTIC TOKENS (LIGHT MODE)
+  ═══════════════════════════════════════════ */
+  
+  /* Backgrounds */
+  --bg-app: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --color-card-bg: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
+  --bg-elevated: #FFFFFF;
+  --bg-sidebar: #3F2382;
+  --bg-topbar: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-input-disabled: #F1F5F9;
+  --bg-selected: rgba(124, 92, 252, 0.08);
+  --bg-accent-soft: rgba(124, 92, 252, 0.05);
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-tertiary: #475569;
+  --text-muted: #64748B;
+  --text-on-accent: #FFFFFF;
+  --text-danger: #EF4444;
+  --text-success: #10B981;
+  --text-warning: #F59E0B;
+  --text-info: #3B82F6;
+
+  /* Borders */
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-subtle: #F1F5F9;
+  --border-accent: #7C5CFC;
+  --border-danger: #FCA5A5;
+
+  /* Accents */
+  --accent-primary: #7C5CFC;
+  --accent-primary-hover: #6D4AE0;
+  --accent-primary-active: #5E3BCB;
+  --focus-ring: rgba(124, 92, 252, 0.5);
+  --ring-soft: rgba(124, 92, 252, 0.1);
+
+  /* States & Effects */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B82F6;
+  --disabled: #94A3B8;
+  --overlay: rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* Data viz & Extras */
+  --violet: #7C5CFC;
+  --violet-dim: rgba(124, 92, 252, 0.1);
+  --violet-glow: rgba(124, 92, 252, 0.06);
+  --violet-text: #6D4AE0;
+  --grid-line: rgba(15, 23, 42, 0.05);
+
+  /* ═══════════════════════════════════════════
+     LEGACY / SHADCN COMPATIBILITY (LIGHT)
+  ═══════════════════════════════════════════ */
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
+  --card: var(--bg-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #F1F5F9;
+  --accent-foreground: #0F172A;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+
+  --sidebar-background: var(--bg-sidebar);
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #FFFFFF;
+  --sidebar-primary-foreground: var(--bg-sidebar);
+  --sidebar-accent: rgba(255, 255, 255, 0.1);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+
+  /* Fonts */
+  --font-display: 'Syne', 'Inter', sans-serif;
+}
+
+.dark {
+  /* ═══════════════════════════════════════════
+     LYNTRA OS — SEMANTIC TOKENS (DARK MODE)
+  ═══════════════════════════════════════════ */
+  
+  /* Backgrounds */
+  --bg-app: #09080F;
+  --bg-surface: #0E0E1A;
+  --bg-surface-2: #141424;
+  --bg-card: #0E0E1A;
+  --color-card-bg: #0E0E1A;
+  --bg-card-hover: #1A1A2E;
+  --bg-elevated: #1A1A2E;
+  --bg-sidebar: #05030B;
+  --bg-topbar: #09080F;
+  --bg-input: #141424;
+  --bg-input-disabled: #0F0F1A;
+  --bg-selected: rgba(124, 92, 252, 0.15);
+  --bg-accent-soft: rgba(124, 92, 252, 0.08);
+
+  /* Typography */
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.35);
+  --text-on-accent: #FFFFFF;
+  --text-danger: #EF4444;
+  --text-success: #10B981;
+  --text-warning: #F59E0B;
+  --text-info: #3B82F6;
+
+  /* Borders */
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-accent: #7C5CFC;
+  --border-danger: #EF4444;
+
+  /* Accents */
+  --accent-primary: #7C5CFC;
+  --accent-primary-hover: #8B71FC;
+  --accent-primary-active: #9B86FF;
+  --focus-ring: rgba(124, 92, 252, 0.6);
+  --ring-soft: rgba(124, 92, 252, 0.2);
+
+  /* States & Effects */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #3B82F6;
+  --disabled: #475569;
+  --overlay: rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.8);
+  --shadow-lg: 0 20px 50px -10px rgba(0, 0, 0, 1);
+
+  /* Data viz & Extras */
+  --violet: #7C5CFC;
+  --violet-dim: rgba(124, 92, 252, 0.2);
+  --violet-glow: rgba(124, 92, 252, 0.1);
+  --violet-text: #A78BFA;
+  --grid-line: rgba(255, 255, 255, 0.05);
+
+  /* ═══════════════════════════════════════════
+     LEGACY / SHADCN COMPATIBILITY (DARK)
+  ═══════════════════════════════════════════ */
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
+  --card: var(--bg-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: #FFFFFF;
+  --secondary: #1F2937;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1F2937;
+  --muted-foreground: #9CA3AF;
+  --accent: #1F2937;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--accent-primary);
+
+  --sidebar-background: var(--bg-sidebar);
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: var(--accent-primary);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(124, 92, 252, 0.15);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  * {
+    @apply border-border transition-colors duration-500 ease-in-out;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-500 ease-in-out;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-feature-settings: "ss01", "ss02", "cv01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .btn-chic-primary {
+    @apply bg-primary text-primary-foreground font-black uppercase tracking-widest shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all;
+  }
+
+  .glow-electric {
+    box-shadow: var(--glow-electric);
+  }
+
+  .mesh-gradient-luxury {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(188, 19, 254, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(0, 112, 255, 0.15) 0px, transparent 50%);
+  }
+
+  .text-premium-white {
+    @apply text-foreground font-black tracking-widest;
+    text-shadow: 0 0 10px var(--primary-foreground);
+  }
+
+  /* --- NEW LIGHT EFFECTS --- */
+  .btn-neon-aura {
+    @apply relative transition-all duration-300;
+    background: rgba(188, 19, 254, 0.1) !important;
+    border: 1px solid var(--primary) !important;
+    box-shadow: 0 0 5px var(--primary) !important;
+    color: white !important;
+  }
+  .btn-neon-aura:hover {
+    background: var(--primary) !important;
+    color: white !important;
+    box-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary) !important;
+  }
+
+  .btn-glass-glitch {
+    @apply relative overflow-hidden bg-white/5 backdrop-blur-lg;
+  }
+  .btn-glass-glitch::after {
+    content: "";
+    @apply absolute top-0 -left-full w-1/2 h-full transition-all duration-500;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+  .btn-glass-glitch:hover::after {
+    @apply left-full;
+  }
+
+  .btn-electric-edge {
+    @apply relative transition-all duration-300;
+    border: 2px solid transparent !important;
+    background: linear-gradient(var(--background), var(--background)) padding-box,
+                linear-gradient(90deg, var(--primary), var(--accent)) border-box !important;
+    box-shadow: 0 0 10px rgba(188, 19, 254, 0.2) !important;
+  }
+  .btn-electric-edge:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 0 20px var(--primary) !important;
+  }
+}
+
+/* --- SCROLLBARS ELITE VIBRANT --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(188, 19, 254, 0.2);
+  border-radius: 20px;
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(188, 19, 254, 0.6);
+  box-shadow: 0 0 10px rgba(188, 19, 254, 0.4);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+}
+
+.scrollbar-glass::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.scrollbar-glass::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-glass::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+}
+.scrollbar-glass:hover::-webkit-scrollbar-thumb {
+  background: rgba(188, 19, 254, 0.4);
+}
+
+/* Specific Kanban Horizontal Scrollbar */
+.horizontal-scroll-elite {
+  overflow-x: auto !important;
+  display: block !important;
+}
+
+.horizontal-scroll-elite::-webkit-scrollbar {
+  height: 8px !important;
+  display: block !important;
+}
+
+.horizontal-scroll-elite::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-radius: 10px;
+}
+
+.horizontal-scroll-elite::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(188, 19, 254, 0.3) 0%, rgba(124, 58, 237, 0.3) 100%) !important;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.horizontal-scroll-elite::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, rgba(188, 19, 254, 0.6) 0%, rgba(124, 58, 237, 0.6) 100%) !important;
+}
+
+/* No scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LYNTRA V2 — GLOBAL BASE BACKGROUND
+   Dark deep space + subtle grid + violet bloom
+═══════════════════════════════════════════════════════════════ */
+
+.lyntra-base {
+  background-color: var(--bg-base);
+  background-image:
+    /* Violet bloom — left */
+    radial-gradient(
+      ellipse 60% 50% at -5% 50%,
+      var(--violet-glow) 0%,
+      transparent 70%
+    ),
+    /* Violet bloom — top right subtle */
+    radial-gradient(
+      ellipse 50% 40% at 105% 10%,
+      var(--violet-dim) 0%,
+      transparent 65%
+    ),
+    /* Subtle grid lines — horizontal */
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      var(--grid-line) 39px,
+      var(--grid-line) 40px
+    ),
+    /* Subtle grid lines — vertical */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      var(--grid-line) 79px,
+      var(--grid-line) 80px
+    );
+  color: var(--text-primary);
+}
+
+/* Ensure dashboard pages using lyntra-base maintain scroll */
+.lyntra-base .flex-1 {
+  position: relative;
+}
+
+/* ── Global dark body override when inside lyntra-base ── */
+.lyntra-base *,
+.lyntra-base ::before,
+.lyntra-base ::after {
+  --background: var(--bg-base);
+}
+
+/* ── KPI Card V2 hover ── */
+.kpi-card-v2:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 92, 252, 0.4) !important;
+}
+
+/* ── Scrollbar Glass ── */
+.scrollbar-glass {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 92, 252, 0.25) transparent;
+}
+.scrollbar-glass::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+.scrollbar-glass::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-glass::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 252, 0.25);
+  border-radius: 99px;
+}
+.scrollbar-glass::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 252, 0.5);
+}
+

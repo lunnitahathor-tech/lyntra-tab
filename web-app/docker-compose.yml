@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: postgres:15
+    container_name: lyntra-db
+    restart: always
+    environment:
+      POSTGRES_USER: lyntra_admin
+      POSTGRES_PASSWORD: lyntra_secure_password
+      POSTGRES_DB: lyntra_treasury
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

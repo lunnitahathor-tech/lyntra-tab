@@ -1,0 +1,23 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lyntra-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C448FA" />
+      <stop offset="50%" stop-color="#7DA2E1" />
+      <stop offset="100%" stop-color="#39C7A5" />
+    </linearGradient>
+  </defs>
+  
+  <path d="M50 20 V80 M20 50 H80 M30 30 L70 70 M30 70 L70 30" stroke="url(#lyntra-gradient)" stroke-width="4" stroke-linecap="round" opacity="0.4" />
+  
+  <circle cx="50" cy="50" r="14" fill="url(#lyntra-gradient)" />
+  
+  <circle cx="50" cy="15" r="7" fill="#C448FA" />
+  <circle cx="50" cy="85" r="7" fill="#39C7A5" />
+  <circle cx="15" cy="50" r="7" fill="#7DA2E1" />
+  <circle cx="85" cy="50" r="7" fill="#C448FA" />
+  
+  <circle cx="28" cy="28" r="5" fill="#7DA2E1" opacity="0.8" />
+  <circle cx="72" cy="72" r="5" fill="#39C7A5" opacity="0.8" />
+  <circle cx="72" cy="28" r="5" fill="#C448FA" opacity="0.8" />
+  <circle cx="28" cy="72" r="5" fill="#7DA2E1" opacity="0.8" />
+</svg>

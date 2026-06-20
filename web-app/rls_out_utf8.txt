@@ -1,0 +1,40 @@
+﻿ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé (index) Ôöé relname                 Ôöé relrowsecurity Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé 0       Ôöé 'cf_forecast_lines'     Ôöé true           Ôöé
+Ôöé 1       Ôöé 'eth_bank_transactions' Ôöé true           Ôöé
+Ôöé 2       Ôöé 'eth_companies'         Ôöé true           Ôöé
+Ôöé 3       Ôöé 'eth_reconciliations'   Ôöé true           Ôöé
+Ôöé 4       Ôöé 'eth_user_companies'    Ôöé true           Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé (index) Ôöé polname                       Ôöé table_name              Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé 0       Ôöé 'companies_select'            Ôöé 'eth_companies'         Ôöé
+Ôöé 1       Ôöé 'user_companies_select'       Ôöé 'eth_user_companies'    Ôöé
+Ôöé 2       Ôöé 'view_allowed_companies'      Ôöé 'eth_user_companies'    Ôöé
+Ôöé 3       Ôöé 'admin_manage_companies'      Ôöé 'eth_user_companies'    Ôöé
+Ôöé 4       Ôöé 'user_companies_write_level9' Ôöé 'eth_user_companies'    Ôöé
+Ôöé 5       Ôöé 'eth_companies_insert'        Ôöé 'eth_companies'         Ôöé
+Ôöé 6       Ôöé 'euc_insert'                  Ôöé 'eth_user_companies'    Ôöé
+Ôöé 7       Ôöé 'euc_update'                  Ôöé 'eth_user_companies'    Ôöé
+Ôöé 8       Ôöé 'euc_delete'                  Ôöé 'eth_user_companies'    Ôöé
+Ôöé 9       Ôöé 'eth_companies_select'        Ôöé 'eth_companies'         Ôöé
+Ôöé 10      Ôöé 'eth_companies_update'        Ôöé 'eth_companies'         Ôöé
+Ôöé 11      Ôöé 'eth_companies_delete'        Ôöé 'eth_companies'         Ôöé
+Ôöé 12      Ôöé 'euc_select'                  Ôöé 'eth_user_companies'    Ôöé
+Ôöé 13      Ôöé 'euc_modify'                  Ôöé 'eth_user_companies'    Ôöé
+Ôöé 14      Ôöé 'cf_forecast_select'          Ôöé 'cf_forecast_lines'     Ôöé
+Ôöé 15      Ôöé 'cf_forecast_write'           Ôöé 'cf_forecast_lines'     Ôöé
+Ôöé 16      Ôöé 'Select own memberships'      Ôöé 'eth_user_companies'    Ôöé
+Ôöé 17      Ôöé 'Select allowed companies'    Ôöé 'eth_companies'         Ôöé
+Ôöé 18      Ôöé 'Select bank tx allowed'      Ôöé 'eth_bank_transactions' Ôöé
+Ôöé 19      Ôöé 'Insert bank tx allowed'      Ôöé 'eth_bank_transactions' Ôöé
+Ôöé 20      Ôöé 'Update bank tx allowed'      Ôöé 'eth_bank_transactions' Ôöé
+Ôöé 21      Ôöé 'Select recos allowed'        Ôöé 'eth_reconciliations'   Ôöé
+Ôöé 22      Ôöé 'Insert recos allowed'        Ôöé 'eth_reconciliations'   Ôöé
+Ôöé 23      Ôöé 'Update recos allowed'        Ôöé 'eth_reconciliations'   Ôöé
+Ôöé 24      Ôöé 'Select forecast allowed'     Ôöé 'cf_forecast_lines'     Ôöé
+Ôöé 25      Ôöé 'Insert forecast allowed'     Ôöé 'cf_forecast_lines'     Ôöé
+Ôöé 26      Ôöé 'Update forecast allowed'     Ôöé 'cf_forecast_lines'     Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÿ

@@ -1,0 +1,555 @@
+[
+  {
+    "path": "src\\app\\api\\ai\\suggest\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_treasury_movements",
+      "eth_ai_suggestions"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai\\suggestion\\apply\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_treasury_movements",
+      "eth_users",
+      "eth_user_companies",
+      "eth_categories",
+      "eth_tags",
+      "eth_movement_tags",
+      "eth_bank_accounts",
+      "eth_companies",
+      "eth_groups",
+      "eth_ai_suggestions"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai\\suggestion\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_treasury_movements",
+      "eth_users",
+      "eth_user_companies",
+      "eth_ai_suggestions",
+      "eth_virtual_assistants"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai-providers\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_ai_providers"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai-providers\\test\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_ai_providers"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai-routing\\config\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_ai_providers",
+      "eth_ai_document_types",
+      "eth_ai_document_formats"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\ai-routing\\schemas\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_ai_model_document_schemas"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\assistants\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_virtual_assistants",
+      "eth_ai_logs"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\attachments\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_treasury_movements",
+      "eth_bank_accounts",
+      "eth_user_companies",
+      "eth_attachments",
+      "attachments"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\auth\\reset-password\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_password_resets"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\auth\\switch-company\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "user",
+      "membership"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\auth\\[...nextauth]\\route.ts",
+    "client": "Unknown",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\accounts\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\accounts\\[id]\\balance\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\accounts\\[id]\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\export\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\import\\execute\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\import\\preview\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\movements\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\banks\\movements\\[id]\\toggle\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\chat\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_virtual_assistants",
+      "eth_ai_document_types",
+      "eth_ai_document_formats",
+      "eth_ai_model_document_schemas",
+      "eth_categories",
+      "eth_companies",
+      "eth_user_companies",
+      "eth_tags",
+      "eth_business_groups",
+      "eth_banks",
+      "eth_treasury_movements",
+      "eth_bank_cards",
+      "eth_bank_accounts",
+      "eth_contacts",
+      "eth_payment_methods"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\context\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\dashboard\\global-position\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\board\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\boards\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\cards\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\cards\\[id]\\comments\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\cards\\[id]\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\kanban\\companies\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\login\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "user"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\accounts\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_bank_accounts",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\balances\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_account_balances"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\bank-accounts\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_bank_accounts",
+      "eth_banks",
+      "eth_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\bank-contacts\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_contacts"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\banks\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_banks"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\branches\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_bank_branches"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\categories\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_categories",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\categories\\save\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_user_companies",
+      "eth_categories"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\categories\\[id]\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_categories",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\category-types\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_category_types"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\category-types\\save\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_category_types"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\companies\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_companies",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\companies\\[id]\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_treasury_movements",
+      "eth_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\contact-types\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_contact_types"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\contacts\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_contacts"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\countries\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_countries"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\currencies\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_currencies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\product-types\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_product_types"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\products\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_financial_products",
+      "eth_product_types",
+      "eth_bank_accounts",
+      "eth_banks"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\tags\\delete\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_tags",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\tags\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_tags",
+      "eth_user_companies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\masters\\tags\\save\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_user_companies",
+      "eth_tags"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\notifications\\route.ts",
+    "client": "Unknown",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\policies\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_virtual_assistants",
+      "eth_ai_policies"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\search\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_companies",
+      "eth_bank_accounts"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\set-scope\\route.ts",
+    "client": "Unknown",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\settings\\audit\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "auditLog"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\settings\\backup\\json\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "user",
+      "userPreferences",
+      "permission",
+      "activeSession",
+      "failedLogin",
+      "systemError",
+      "auditLog",
+      "masterCompany",
+      "masterBank",
+      "masterDepartment",
+      "masterTaxRate"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\settings\\backup\\sql\\route.ts",
+    "client": "Unknown",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\settings\\preferences\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "user",
+      "userPreferences"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\settings\\security\\route.ts",
+    "client": "Prisma",
+    "tables": [
+      "systemSetting",
+      "activeSession",
+      "failedLogin",
+      "systemError"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\settings\\team\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users",
+      "eth_active_sessions"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\test\\ai-matrix\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "%PDF-1.7\\n%\\n1 0 obj\\n<</Type/Catalog/Pages 2 0 R>>\\nendobj\\n2 0 obj\\n<</Type/Pages/Kids[3 0 R]/Count 1>>\\nendobj\\n3 0 obj\\n<</Type/Page/MediaBox[0 0 595 842]>>\\nendobj\\nxref\\n0 4\\n0000000000 65535 f\\n0000000010 00000 n\\n0000000060 00000 n\\n0000000117 00000 n\\ntrailer\\n<</Size 4/Root 1 0 R>>\\nstartxref\\n168\\n%%EOF\\n",
+      "eth_users",
+      "eth_treasury_movements",
+      "eth_companies",
+      "attachments",
+      "eth_attachments",
+      "eth_virtual_assistants"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\tools\\kpis\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_treasury_kpis"
+    ]
+  },
+  {
+    "path": "src\\app\\api\\treasury\\accounts\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\accounts\\[id]\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\banks\\contacts\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\banks\\contacts\\[id]\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\banks\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\banks\\[id]\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\export\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\forecast\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\movements\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\reconciliation\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\treasury\\simulate\\route.ts",
+    "client": "Prisma",
+    "tables": []
+  },
+  {
+    "path": "src\\app\\api\\user\\me\\route.ts",
+    "client": "Supabase",
+    "tables": [
+      "eth_users"
+    ]
+  }
+]

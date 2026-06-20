@@ -1,0 +1,434 @@
+[
+  {
+    "schemaname": "auth",
+    "tablename": "audit_log_entries"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "custom_oauth_providers"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "flow_state"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "identities"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "instances"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "mfa_amr_claims"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "mfa_challenges"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "mfa_factors"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "oauth_authorizations"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "oauth_client_states"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "oauth_clients"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "oauth_consents"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "one_time_tokens"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "refresh_tokens"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "saml_providers"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "saml_relay_states"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "schema_migrations"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "sessions"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "sso_domains"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "sso_providers"
+  },
+  {
+    "schemaname": "auth",
+    "tablename": "users"
+  },
+  {
+    "schemaname": "extensions",
+    "tablename": "wrappers_fdw_stats"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "alert_comments"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "bank_accounts"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "bank_connections"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "bank_reconciliation_links"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "bank_statements"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "bank_transactions"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "boards"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cash_balances"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_alerts"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_audit_logs"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_categories"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_forecast_lines"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_rules"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_scenarios"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "cf_snapshots"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "companies"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "credit_limits"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_activity_log"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_analytics_refresh_queue"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_approval_workflows"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_bank_accounts"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_bank_products"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_bank_transactions"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_banks"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_cashflow_categories"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_cashflow_rules"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_cashflow_subcategories"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_cashflow_tx_classifications"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_companies"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_company_documents"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_company_participations"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_departments"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_failed_logins"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_groups"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_intercompany_events"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_intercompany_operations"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_job_queue"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_boards"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_checklists"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_columns"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_task_assignees"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_task_comments"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_kanban_tasks"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_liquidity_policies"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_notifications"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_permissions"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_reconciliation_events"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_reconciliations"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_schema_version"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_system_errors"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_tax_rates"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_treasury_approval_events"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_treasury_approval_policies"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_treasury_approval_requests"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_treasury_approval_rules"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_treasury_approval_steps"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_user_companies"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_user_notes"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_users"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "eth_virtual_assistants"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "intercompany_ops"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "kanban_tasks__table_backup"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "known_flows"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "profiles"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "tasks"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "treasury_alerts"
+  },
+  {
+    "schemaname": "public",
+    "tablename": "users"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_09"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_10"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_11"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_12"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_13"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_14"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "messages_2026_03_15"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "schema_migrations"
+  },
+  {
+    "schemaname": "realtime",
+    "tablename": "subscription"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "buckets"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "buckets_analytics"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "buckets_vectors"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "migrations"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "objects"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "s3_multipart_uploads"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "s3_multipart_uploads_parts"
+  },
+  {
+    "schemaname": "storage",
+    "tablename": "vector_indexes"
+  },
+  {
+    "schemaname": "vault",
+    "tablename": "secrets"
+  }
+]

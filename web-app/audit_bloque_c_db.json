@@ -1,0 +1,71 @@
+{
+  "roles_in_co": [],
+  "has_role_id": true,
+  "action_keys": [
+    "dashboard.view",
+    "banking.read",
+    "banking.write",
+    "users.manage",
+    "billing.manage",
+    "system.root",
+    "view",
+    "view",
+    "view",
+    "create"
+  ],
+  "has_is_super_admin": true,
+  "eth_permissions_cols": [
+    {
+      "column_name": "action_key",
+      "data_type": "USER-DEFINED"
+    },
+    {
+      "column_name": "module",
+      "data_type": "text"
+    },
+    {
+      "column_name": "description",
+      "data_type": "text"
+    },
+    {
+      "column_name": "min_sec_level",
+      "data_type": "integer"
+    },
+    {
+      "column_name": "is_critical",
+      "data_type": "boolean"
+    },
+    {
+      "column_name": "created_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "updated_at",
+      "data_type": "timestamp with time zone"
+    },
+    {
+      "column_name": "id",
+      "data_type": "uuid"
+    },
+    {
+      "column_name": "code",
+      "data_type": "text"
+    },
+    {
+      "column_name": "name",
+      "data_type": "text"
+    },
+    {
+      "column_name": "action",
+      "data_type": "text"
+    },
+    {
+      "column_name": "is_system",
+      "data_type": "boolean"
+    },
+    {
+      "column_name": "is_active",
+      "data_type": "boolean"
+    }
+  ]
+}

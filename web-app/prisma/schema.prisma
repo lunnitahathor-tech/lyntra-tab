@@ -1,0 +1,361 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Company {
+  id           String   @id @default(uuid()) @db.Uuid
+  company_code String   @unique
+  name         String
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  memberships       Membership[]
+  audit_logs        AuditLog[]
+  bank_accounts     BankAccount[]
+  bank_movements    BankMovement[]
+  attachments       Attachment[]
+  projects          Project[]
+  business_entities BusinessEntity[]
+  kanban_boards     KanbanBoard[]
+  kanban_cards      KanbanCard[]
+
+  @@map("companies")
+}
+
+model User {
+  id         String   @id @default(uuid()) @db.Uuid
+  email      String   @unique
+  name       String?
+  password   String?
+  created_at DateTime @default(now())
+
+  memberships           Membership[]
+  audit_logs            AuditLog[]
+  kanban_cards_assigned KanbanCard[] @relation("assignee")
+  kanban_cards_created  KanbanCard[] @relation("creator")
+
+  @@map("users")
+}
+
+model Membership {
+  id         String @id @default(uuid()) @db.Uuid
+  user_id    String @db.Uuid
+  company_id String @db.Uuid
+  role       String @default("viewer")
+
+  user    User    @relation(fields: [user_id], references: [id])
+  company Company @relation(fields: [company_id], references: [id])
+
+  @@unique([user_id, company_id])
+  @@map("memberships")
+}
+
+model AuditLog {
+  id            String   @id @default(uuid()) @db.Uuid
+  company_id    String   @db.Uuid
+  user_id       String   @db.Uuid
+  action        String
+  entity        String
+  entity_id     String
+  before_state  Json?
+  after_state   Json?
+  change_set_id String?  @db.Uuid
+  timestamp     DateTime @default(now())
+
+  company Company @relation(fields: [company_id], references: [id])
+  user    User    @relation(fields: [user_id], references: [id])
+
+  @@index([company_id, timestamp])
+  @@map("audit_logs")
+}
+
+model BankAccount {
+  id         String    @id @default(uuid()) @db.Uuid
+  company_id String    @db.Uuid
+  name       String
+  bank_name  String
+  iban       String?
+  currency   String    @default("EUR")
+  type       String
+  is_active  Boolean   @default(true)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+  deleted_at DateTime?
+
+  company        Company        @relation(fields: [company_id], references: [id])
+  bank_movements BankMovement[]
+
+  @@map("bank_accounts")
+}
+
+model BankMovement {
+  id                           String    @id @default(uuid()) @db.Uuid
+  company_id                   String    @db.Uuid
+  bank_account_id              String    @db.Uuid
+  booking_date                 DateTime
+  value_date                   DateTime?
+  description                  String
+  amount                       Decimal   @db.Decimal(15, 2)
+  currency                     String    @default("EUR")
+  counterparty_name            String?
+  counterparty_iban            String?
+  external_ref                 String?
+  status_check_contabilizado   Boolean   @default(false)
+  status_check_inforcee_pagado Boolean   @default(false)
+  attachment_id                String?   @db.Uuid
+  created_at                   DateTime  @default(now())
+  updated_at                   DateTime  @updatedAt
+  deleted_at                   DateTime?
+
+  company      Company     @relation(fields: [company_id], references: [id])
+  bank_account BankAccount @relation(fields: [bank_account_id], references: [id])
+  attachment   Attachment? @relation(fields: [attachment_id], references: [id])
+
+  @@map("bank_movements")
+}
+
+model Attachment {
+  id           String   @id @default(uuid()) @db.Uuid
+  company_id   String   @db.Uuid
+  file_name    String
+  mime_type    String
+  size         Int
+  storage_path String
+  created_at   DateTime @default(now())
+
+  company        Company        @relation(fields: [company_id], references: [id])
+  bank_movements BankMovement[]
+
+  @@map("attachments")
+}
+
+model BankEntity {
+  id         String   @id @default(uuid()) @db.Uuid
+  company_id String   @db.Uuid
+  name       String
+  bic        String?
+  country    String?
+  created_at DateTime @default(now())
+
+  contacts BankContact[]
+
+  @@map("bank_entities")
+}
+
+model BankContact {
+  id             String   @id @default(uuid()) @db.Uuid
+  bank_entity_id String   @db.Uuid
+  name           String
+  email          String?
+  phone          String?
+  created_at     DateTime @default(now())
+
+  bank_entity BankEntity @relation(fields: [bank_entity_id], references: [id])
+
+  @@map("bank_contacts")
+}
+
+model ForecastData {
+  id         String   @id @default(uuid()) @db.Uuid
+  company_id String   @db.Uuid
+  date       DateTime
+  amount     Decimal  @db.Decimal(15, 2)
+  category   String?
+  notes      String?
+  created_at DateTime @default(now())
+
+  @@map("forecast_data")
+}
+
+model Project {
+  id           String @id @default(uuid()) @db.Uuid
+  company_id   String @db.Uuid
+  project_code String
+  name         String
+  status       String @default("active")
+
+  company Company @relation(fields: [company_id], references: [id])
+
+  @@unique([company_id, project_code])
+  @@map("projects")
+}
+
+model BusinessEntity {
+  id          String  @id @default(uuid()) @db.Uuid
+  company_id  String  @db.Uuid
+  entity_code String
+  name        String
+  tax_id      String?
+  type        String
+
+  company Company @relation(fields: [company_id], references: [id])
+
+  @@unique([company_id, entity_code])
+  @@map("business_entities")
+}
+
+model UserPreferences {
+  id        String @id @default(uuid()) @db.Uuid
+  user_id   String @unique @db.Uuid
+  theme     String @default("system")
+  language  String @default("es")
+  density   String @default("comfortable")
+  view_mode String @default("table")
+
+  @@map("user_preferences")
+}
+
+model Permission {
+  id         String @id @default(uuid()) @db.Uuid
+  user_id    String @db.Uuid
+  company_id String @db.Uuid
+  resource   String
+  action     String
+
+  @@map("permissions")
+}
+
+model ActiveSession {
+  id         String   @id @default(uuid()) @db.Uuid
+  user_id    String   @db.Uuid
+  token      String   @unique
+  created_at DateTime @default(now())
+  expires_at DateTime
+
+  @@map("active_sessions")
+}
+
+model FailedLogin {
+  id         String   @id @default(uuid()) @db.Uuid
+  identifier String
+  ip_address String?
+  reason     String?
+  user_id    String?  @db.Uuid
+  timestamp  DateTime @default(now())
+
+  @@map("failed_logins")
+}
+
+model SystemError {
+  id           String   @id @default(uuid()) @db.Uuid
+  severity     String
+  source       String?
+  message      String
+  stack        String?
+  user_id      String?  @db.Uuid
+  resource_key String?
+  timestamp    DateTime @default(now())
+
+  @@map("system_errors")
+}
+
+model SystemSetting {
+  id                   String  @id @default(uuid()) @db.Uuid
+  mfa_required         Boolean @default(false)
+  session_timeout_mins Int     @default(60)
+
+  @@map("system_settings")
+}
+
+model MasterCompany {
+  id           String @id @default(uuid()) @db.Uuid
+  company_code String @unique
+  name         String
+
+  @@map("master_companies")
+}
+
+model MasterBank {
+  id        String  @id @default(uuid()) @db.Uuid
+  bank_code String  @unique
+  name      String
+  bic       String?
+
+  @@map("master_banks")
+}
+
+model MasterDepartment {
+  id              String @id @default(uuid()) @db.Uuid
+  department_code String @unique
+  name            String
+
+  @@map("master_departments")
+}
+
+model MasterTaxRate {
+  id       String  @id @default(uuid()) @db.Uuid
+  tax_code String  @unique
+  name     String
+  rate     Decimal @db.Decimal(5, 2)
+
+  @@map("master_tax_rates")
+}
+
+enum KanbanPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model KanbanBoard {
+  id         String   @id @default(uuid()) @db.Uuid
+  company_id String   @db.Uuid
+  name       String
+  is_active  Boolean  @default(true)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  company Company        @relation(fields: [company_id], references: [id])
+  columns KanbanColumn[]
+  cards   KanbanCard[]
+
+  @@index([company_id])
+  @@map("kanban_boards")
+}
+
+model KanbanColumn {
+  id         String   @id @default(uuid()) @db.Uuid
+  board_id   String   @db.Uuid
+  name       String
+  position   Int
+  created_at DateTime @default(now())
+
+  board KanbanBoard  @relation(fields: [board_id], references: [id])
+  cards KanbanCard[]
+
+  @@unique([board_id, position])
+  @@map("kanban_columns")
+}
+
+model KanbanCard {
+  id                 String         @id @default(uuid()) @db.Uuid
+  company_id         String         @db.Uuid
+  board_id           String         @db.Uuid
+  column_id          String         @db.Uuid
+  title              String
+  description        String?
+  priority           KanbanPriority @default(MEDIUM)
+  due_date           DateTime?
+  position           Int
+  archived           Boolean        @default(false)
+  assignee_user_id   String?        @db.Uuid
+  created_by_user_id String         @db.Uuid
+  created_at         DateTime       @default(now())
+  updated_at         DateTime       @updatedAt
+
+  company  Company      @relation(fields: [company_id], references: [id])
+  board    KanbanBoard  @relation(fields: [board_id], references: [id])
+  column   KanbanColumn @relation(fields: [column_id], references: [id])
+  assignee User?        @relation("assignee", fields: [assignee_user_id], references: [id])
+  creator  User         @relation("creator", fields: [created_by_user_id], references: [id])
+
+  @@index([company_id, board_id])
+  @@map("kanban_cards")
+}

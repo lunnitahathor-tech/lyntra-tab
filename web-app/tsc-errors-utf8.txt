@@ -1,0 +1,176 @@
+﻿.next/dev/types/validator.ts(2421,31): error TS2344: Type 'typeof import("C:/Users/eliza/OneDrive/Escritorio/treasury-os/web-app/src/app/api/payments/batches/[id]/generate-iso/route")' does not satisfy the constraint 'RouteHandlerConfig<"/api/payments/batches/[id]/generate-iso">'.
+  Types of property 'POST' are incompatible.
+    Type '(request: Request, { params }: { params: { id: string; }; }) => Promise<NextResponse<unknown>>' is not assignable to type '(request: NextRequest, context: { params: Promise<{ id: string; }>; }) => void | Response | Promise<void | Response>'.
+      Types of parameters '__1' and 'context' are incompatible.
+        Type '{ params: Promise<{ id: string; }>; }' is not assignable to type '{ params: { id: string; }; }'.
+          Types of property 'params' are incompatible.
+            Property 'id' is missing in type 'Promise<{ id: string; }>' but required in type '{ id: string; }'.
+src/app/(dashboard)/configuracion/bancos-tesoreria/banks/page.tsx(54,19): error TS2322: Type '{ id: string; name: string; bic: string; country: string; rating: string; accounts: number; status: string; logo: string; } | { accounts: number; status: string; name: string; bic: string; country: string; rating: string; id: string; }' is not assignable to type '{ id: string; name: string; bic: string; country: string; rating: string; accounts: number; status: string; logo: string; }'.
+  Property 'logo' is missing in type '{ accounts: number; status: string; name: string; bic: string; country: string; rating: string; id: string; }' but required in type '{ id: string; name: string; bic: string; country: string; rating: string; accounts: number; status: string; logo: string; }'.
+src/app/(dashboard)/configuracion/bancos-tesoreria/banks/page.tsx(54,29): error TS2741: Property 'logo' is missing in type '{ accounts: number; status: string; name: string; bic: string; country: string; rating: string; id: string; }' but required in type '{ id: string; name: string; bic: string; country: string; rating: string; accounts: number; status: string; logo: string; }'.
+src/app/(dashboard)/projects/[id]/page.tsx(15,39): error TS2339: Property 'project' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/(dashboard)/settings/users/page.tsx(186,26): error TS2741: Property 'onUpdateUser' is missing in type '{ key: string; user: IAMUser; currentUser: IAMUser; onClose: () => void; }' but required in type 'UserDetailPanelProps'.
+src/app/(dashboard)/tools/import/page.tsx(29,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/(dashboard)/treasury/banks/page.tsx(296,50): error TS2304: Cannot find name 'Settings2'.
+src/app/(dashboard)/treasury/page_expert.tsx(36,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/(dashboard)/treasury/payments/_components/PaymentsGrid.tsx(24,5): error TS2739: Type '{ id: string; valueDate: string; beneficiaryName: string; beneficiaryIban: string; amount: number; currency: string; status: "PENDING_APPROVAL"; priority: "HIGH"; category: "Vendor"; originAccount: string; originBank: string; approvalProgress: number; securityScore: number; riskFlags: never[]; }' is missing the following properties from type 'PaymentItem': reference, channel
+src/app/(dashboard)/treasury/payments/_components/PaymentsGrid.tsx(40,5): error TS2739: Type '{ id: string; valueDate: string; beneficiaryName: string; beneficiaryIban: string; amount: number; currency: string; status: "AUTHORIZED"; priority: "INSTANT"; category: "Payroll"; originAccount: string; originBank: string; approvalProgress: number; securityScore: number; riskFlags: never[]; }' is missing the following properties from type 'PaymentItem': reference, channel
+src/app/(dashboard)/treasury/payments/_components/PaymentsGrid.tsx(56,5): error TS2739: Type '{ id: string; valueDate: string; beneficiaryName: string; beneficiaryIban: string; amount: number; currency: string; status: "DRAFT"; priority: "NORMAL"; category: "Intercompany"; originAccount: string; originBank: string; approvalProgress: number; securityScore: number; riskFlags: string[]; }' is missing the following properties from type 'PaymentItem': reference, channel
+src/app/(dashboard)/treasury/reconciliation/[caseId]/page.tsx(118,46): error TS2552: Cannot find name 'ExternalLink'. Did you mean 'External'?
+src/app/(dashboard)/treasury/reconciliation/_components/RecoHeader.tsx(51,39): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/(dashboard)/treasury/risk/_components/FXDealsGrid.tsx(18,10): error TS2305: Module '"../types"' has no exported member 'FXDeal'.
+src/app/api/banks/accounts/[id]/balance/route.ts(30,48): error TS2551: Property 'bankAccount' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/[id]/balance/route.ts(42,40): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/banks/accounts/[id]/balance/route.ts(46,54): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/banks/accounts/[id]/balance/route.ts(63,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/[id]/balance/route.ts(68,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/accounts/[id]/balance/route.ts(79,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/accounts/[id]/route.ts(60,39): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/[id]/route.ts(69,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/route.ts(28,33): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/route.ts(48,48): error TS2551: Property 'bankAccount' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/route.ts(99,42): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/accounts/route.ts(135,42): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/banks/export/route.ts(4,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/api/banks/export/route.ts(25,29): error TS2694: Namespace '"C:/Users/eliza/OneDrive/Escritorio/treasury-os/web-app/node_modules/.prisma/client/index".Prisma' has no exported member 'BankMovementWhereInput'.
+src/app/api/banks/export/route.ts(43,33): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/export/route.ts(51,44): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/banks/export/route.ts(52,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/banks/export/route.ts(54,43): error TS2339: Property 'bankMovement' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/banks/export/route.ts(62,36): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/banks/import/execute/route.ts(5,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/api/banks/import/execute/route.ts(43,33): error TS2339: Property 'attachment' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/import/execute/route.ts(48,44): error TS2339: Property 'attachment' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/banks/import/execute/route.ts(66,40): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/banks/import/execute/route.ts(105,43): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/import/execute/route.ts(119,26): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/import/preview/route.ts(5,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/app/api/banks/movements/[id]/toggle/route.ts(41,39): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/movements/[id]/toggle/route.ts(53,38): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/movements/[id]/toggle/route.ts(59,38): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/banks/movements/[id]/toggle/route.ts(60,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/dashboard/global-position/route.ts(74,19): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/dashboard/global-position/route.ts(108,24): error TS2551: Property 'bankAccount' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'. Did you mean 'bank_accounts'?
+src/app/api/login/route.ts(45,31): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/audit/route.ts(11,35): error TS2339: Property 'auditLog' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(29,20): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(30,20): error TS2339: Property 'userPreferences' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(31,20): error TS2339: Property 'permission' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(32,20): error TS2339: Property 'activeSession' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(33,20): error TS2339: Property 'failedLogin' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(34,20): error TS2339: Property 'systemError' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(35,20): error TS2339: Property 'auditLog' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(36,20): error TS2339: Property 'masterCompany' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(37,20): error TS2339: Property 'masterBank' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(38,20): error TS2339: Property 'masterDepartment' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/backup/json/route.ts(39,20): error TS2339: Property 'masterTaxRate' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/preferences/route.ts(10,36): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/preferences/route.ts(18,42): error TS2339: Property 'userPreferences' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/preferences/route.ts(33,36): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/preferences/route.ts(41,38): error TS2339: Property 'userPreferences' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(20,30): error TS2339: Property 'systemSetting' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(26,30): error TS2339: Property 'systemSetting' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(33,30): error TS2339: Property 'activeSession' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(65,39): error TS2339: Property 'systemSetting' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(66,43): error TS2339: Property 'failedLogin' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/settings/security/route.ts(70,43): error TS2339: Property 'systemError' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/accounts/[id]/route.ts(21,39): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/[id]/route.ts(24,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/accounts/[id]/route.ts(28,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/accounts/[id]/route.ts(32,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/[id]/route.ts(37,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/accounts/[id]/route.ts(65,39): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/[id]/route.ts(68,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/accounts/[id]/route.ts(72,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/accounts/[id]/route.ts(76,22): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/[id]/route.ts(81,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/accounts/route.ts(23,33): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/route.ts(31,44): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/accounts/route.ts(36,58): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/accounts/route.ts(39,48): error TS2551: Property 'bankAccount' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/route.ts(66,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/accounts/route.ts(71,53): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/accounts/route.ts(74,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/accounts/route.ts(82,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(23,39): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(27,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(31,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/[id]/route.ts(35,38): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(41,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(70,39): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(73,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(77,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/[id]/route.ts(81,38): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/[id]/route.ts(86,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/[id]/route.ts(17,38): error TS2339: Property 'bankContact' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/[id]/route.ts(23,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/[id]/route.ts(27,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/contacts/[id]/route.ts(31,22): error TS2339: Property 'bankContact' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/[id]/route.ts(36,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/route.ts(20,35): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/route.ts(23,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/route.ts(27,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/contacts/route.ts(31,38): error TS2339: Property 'bankContact' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/contacts/route.ts(36,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/route.ts(23,33): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/route.ts(32,44): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/banks/route.ts(37,58): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/route.ts(40,45): error TS2339: Property 'bankEntity' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/banks/route.ts(70,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/route.ts(75,53): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/banks/route.ts(79,35): error TS2339: Property 'bankEntity' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/banks/route.ts(87,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/export/route.ts(16,45): error TS2339: Property 'bankMovement' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/export/route.ts(38,40): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/export/route.ts(39,27): error TS2339: Property 'auditLog' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/forecast/route.ts(22,33): error TS2339: Property 'forecastData' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/forecast/route.ts(29,48): error TS2339: Property 'forecastData' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/movements/route.ts(46,33): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/movements/route.ts(54,49): error TS2339: Property 'bankMovement' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/app/api/treasury/movements/route.ts(78,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/movements/route.ts(82,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/movements/route.ts(86,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/movements/route.ts(91,39): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/movements/route.ts(111,22): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/movements/route.ts(117,22): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/movements/route.ts(130,26): error TS2339: Property 'forecastData' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/reconciliation/route.ts(20,39): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/reconciliation/route.ts(26,35): error TS2339: Property 'user' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/reconciliation/route.ts(30,41): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/app/api/treasury/reconciliation/route.ts(36,42): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/reconciliation/route.ts(41,26): error TS2339: Property 'auditLog' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/simulate/route.ts(19,38): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/simulate/route.ts(34,39): error TS2339: Property 'bankMovement' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/api/treasury/simulate/route.ts(48,22): error TS2551: Property 'bankAccount' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'. Did you mean 'bank_accounts'?
+src/app/api/treasury/simulate/route.ts(54,26): error TS2339: Property 'forecastData' does not exist on type 'Omit<PrismaClient<PrismaClientOptions, never, DefaultArgs>, "$connect" | "$disconnect" | "$on" | "$transaction" | "$extends">'.
+src/app/preview/page.tsx(34,17): error TS2322: Type '{ title: string; description: string; }' is not assignable to type 'IntrinsicAttributes'.
+  Property 'title' does not exist on type 'IntrinsicAttributes'.
+src/components/configuracion/empresa/CompanyWizard.tsx(91,31): error TS2698: Spread types may only be created from object types.
+src/components/configuracion/SidebarMenu.tsx(86,41): error TS2339: Property 'permission' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; } | { ...; }'.
+  Property 'permission' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; subItems: { ...; }[]; }'.
+src/components/configuracion/SidebarMenu.tsx(86,64): error TS2339: Property 'permission' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; } | { ...; }'.
+  Property 'permission' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; subItems: { ...; }[]; }'.
+src/components/configuracion/SidebarMenu.tsx(116,82): error TS2339: Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; } | { ...; }'.
+  Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; }'.
+src/components/configuracion/SidebarMenu.tsx(116,97): error TS7006: Parameter 'sub' implicitly has an 'any' type.
+src/components/configuracion/SidebarMenu.tsx(141,47): error TS2339: Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; } | { ...; }'.
+  Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; }'.
+src/components/configuracion/SidebarMenu.tsx(143,55): error TS2339: Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; } | { ...; }'.
+  Property 'subItems' does not exist on type '{ id: string; label: string; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; href: string; permission: string; }'.
+src/components/configuracion/SidebarMenu.tsx(143,68): error TS7006: Parameter 'sub' implicitly has an 'any' type.
+src/hooks/configuracion/use-company-settings.ts(144,37): error TS2339: Property 'errors' does not exist on type 'ZodError<unknown>'.
+src/lib/auth.ts(1,22): error TS2307: Cannot find module 'next-auth' or its corresponding type declarations.
+src/lib/auth.ts(2,25): error TS2307: Cannot find module 'next-auth/providers/credentials' or its corresponding type declarations.
+src/lib/auth.ts(3,31): error TS2307: Cannot find module '@auth/prisma-adapter' or its corresponding type declarations.
+src/lib/auth.ts(23,23): error TS7006: Parameter 'raw' implicitly has an 'any' type.
+src/lib/auth.ts(26,35): error TS2339: Property 'user' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/lib/auth.ts(37,17): error TS7031: Binding element 'token' implicitly has an 'any' type.
+src/lib/auth.ts(37,24): error TS7031: Binding element 'user' implicitly has an 'any' type.
+src/lib/auth.ts(41,21): error TS7031: Binding element 'session' implicitly has an 'any' type.
+src/lib/auth.ts(41,30): error TS7031: Binding element 'token' implicitly has an 'any' type.
+src/lib/file-processing.ts(2,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/lib/file-processing.ts(24,41): error TS7006: Parameter 'sheetName' implicitly has an 'any' type.
+src/lib/logging/zonaFallos.ts(24,22): error TS2339: Property 'systemError' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/lib/logging/zonaFallos.ts(44,22): error TS2339: Property 'failedLogin' does not exist on type 'PrismaClient<PrismaClientOptions, never, DefaultArgs>'.
+src/lib/text-extractor/processors/doc-processor.ts(3,23): error TS2307: Cannot find module 'xlsx' or its corresponding type declarations.
+src/lib/text-extractor/processors/doc-processor.ts(24,37): error TS7006: Parameter 'sheetName' implicitly has an 'any' type.

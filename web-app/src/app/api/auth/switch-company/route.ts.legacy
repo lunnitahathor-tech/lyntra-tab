@@ -1,0 +1,27 @@
+﻿import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/db";
+import { NextResponse } from "next/server";
+
+export async function POST(req: Request) {
+  const session = await auth();
+  if (!session?.user?.email) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+
+  const { companyId } = await req.json();
+
+  // verify membership
+  const user = await (prisma as any).eth_users.findUnique({ where: { email: session.user.email } });
+  if (!user) return NextResponse.json({ error: "user_not_found" }, { status: 404 });
+
+  const membership = await (prisma as any).eth_user_companies.findFirst({
+    where: {
+      user_id: user.id,
+      company_id: companyId
+    }
+  });
+  if (!membership) return NextResponse.json({ error: "not_member" }, { status: 403 });
+
+  // store companyId in a cookie (MVP)
+  const res = NextResponse.json({ ok: true });
+  res.cookies.set("company_id", companyId, { httpOnly: true, sameSite: "lax", path: "/" });
+  return res;
+}

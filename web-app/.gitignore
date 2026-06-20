@@ -1,0 +1,86 @@
+# See https://help.github.com/articles/ignoring-files/
+
+# playwright
+playwright-report/
+test-results/
+playwright/.auth/
+
+# === DEPENDENCIES ===
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# === NEXT.JS ===
+/.next/
+/out/
+.turbo/
+
+# === PRODUCTION ===
+/build
+
+# === ENV FILES (never commit secrets) ===
+.env
+.env.local
+.env.*.local
+.env.production
+# Keep .env.example (no secrets) — it IS committed.
+
+# === DIAGNOSTIC LOGS & BUILD ARTIFACTS (go to docs/_diagnostics) ===
+*.log
+*_output.txt
+*_out.txt
+*_cols.txt
+*_schema*.txt
+*_results.txt
+build_*.txt
+build_v*.txt
+*_log.txt
+*_error*.txt
+*_error.txt
+final_*.txt
+integrity_*.txt
+watcher_*.txt
+find_*.txt
+check_*.txt
+winner_*.txt
+*.bak
+apply_log.txt
+db_status.json
+user_debug.json
+prisma_*.txt
+tsc_*.txt
+seed_error*.txt
+migrate_error.txt
+table_audit.txt
+test_*.txt
+esquema_*.txt
+lint-report.json
+rls_output.txt
+tables_list.txt
+tx_cols.txt
+tschelp.txt
+
+# === LOCAL SCRATCH / MIGRATION BACKUPS ===
+/backups_migration/
+/brain/
+/scratch/
+/tmp/
+/src/src/
+
+# === TYPESCRIPT BUILD ===
+*.tsbuildinfo
+next-env.d.ts
+
+# === MISC ===
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
