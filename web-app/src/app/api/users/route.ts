@@ -236,7 +236,7 @@ export async function POST(req: NextRequest) {
     // -------------------------------------------------------------
     // DEV BYPASS FAST PATH: Simulate User Creation in offline sandbox
     // -------------------------------------------------------------
-    if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
       console.warn("⚠️ [USERS API] INJECTING DEV BYPASS FOR USER CREATION ⚠️");
       const tempPassword = manualPassword || buildTempPassword();
       const newAuthId = "mock-uuid-" + Math.random().toString(36).substring(2, 10);

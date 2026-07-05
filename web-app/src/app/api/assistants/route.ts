@@ -18,7 +18,7 @@ export async function GET() {
         // -------------------------------------------------------------
         // DEV BYPASS: Si falla el entorno (ej. DNS no disponible en sandbox)
         // -------------------------------------------------------------
-        if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+        if (process.env.KANBAN_DEV_BYPASS === "true") {
             try {
                 const { data, error } = await supabaseAdmin
                     .from('eth_virtual_assistants')

@@ -186,7 +186,7 @@ export function Column({
         onColumnRename?.(column.id, trimmed);
 
         try {
-            const url = `/api/kanban/columns/${column.id}${companyId ? `?companyId=${companyId}` : ''}`;
+            const url = `/api/kanban/columns/${column.id}${companyId ? `?companyId=${companyId}` : '?mode=personal'}`;
             const res = await fetch(url, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -206,7 +206,7 @@ export function Column({
         onColumnColorChange?.(column.id, color);
         
         try {
-            const url = `/api/kanban/columns/${column.id}${companyId ? `?companyId=${companyId}` : ''}`;
+            const url = `/api/kanban/columns/${column.id}${companyId ? `?companyId=${companyId}` : '?mode=personal'}`;
             const res = await fetch(url, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },

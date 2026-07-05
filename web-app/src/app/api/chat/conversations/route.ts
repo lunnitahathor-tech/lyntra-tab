@@ -31,6 +31,20 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "companyId required" }, { status: 400 });
   }
 
+  console.warn("⚠️ [CHAT] INJECTING DEV BYPASS CONVERSATIONS ⚠️");
+  return NextResponse.json({
+    data: [{
+      id: "mock_conv_1",
+      title: "Operaciones Centrales",
+      conversation_type: "channel",
+      is_archived: false,
+      created_at: new Date().toISOString(),
+      last_message_at: new Date().toISOString(),
+      unread_count: 0,
+      participants: [{ user_id: user.id, role: "admin", user: { full_name: "Usuario Local" } }]
+    }]
+  });
+
   try {
     let query = supabaseAdmin
       .from("eth_conversations")

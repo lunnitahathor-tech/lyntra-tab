@@ -256,7 +256,7 @@ function ProfessionalLyntraLogo({ width = 240 }: { width?: number }) {
                     fontFamily="Inter, Arial, sans-serif"
                     opacity="0.95"
                 >
-                    tesorería inteligente
+                    tablón inteligente
                 </text>
             </g>
         </svg>

@@ -149,15 +149,15 @@ export function TaskCard({ card, searchQuery, onClick }: TaskCardProps) {
             <div
                 className={cn(
                     "relative rounded-[1.5rem] transition-all duration-500 cursor-pointer overflow-hidden",
-                    // Dark Glassmorphism
-                    "bg-white dark:bg-[#09090B]/60 backdrop-blur-md hover:bg-white/[0.08]",
-                    "border-2 hover:border-[3px] transition-all",
-                    "hover:shadow-2xl hover:shadow-black/60 hover:-translate-y-1",
+                    // Premium Dark Glassmorphism
+                    "bg-white dark:bg-[#09090B]/40 backdrop-blur-3xl hover:bg-white/10 dark:hover:bg-white/[0.08]",
+                    "border-2 hover:border-[3px] transition-all duration-300",
+                    "hover:shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:hover:shadow-[0_8px_30px_rgba(255,255,255,0.05)] hover:-translate-y-1",
                     // Priority states
-                    isUrgent && "bg-red-500/10",
-                    isOverdue && !isUrgent && "bg-amber-500/5",
+                    isUrgent && "bg-red-500/10 dark:bg-red-500/5 shadow-[inset_0_0_20px_rgba(239,68,68,0.1)]",
+                    isOverdue && !isUrgent && "bg-amber-500/5 shadow-[inset_0_0_20px_rgba(245,158,11,0.05)]",
                     card.is_waiting && "opacity-60 grayscale-[0.5]",
-                    isDragging && "z-50 rotate-3 scale-110 shadow-2xl ring-2 ring-[#C448FA]/50"
+                    isDragging && "z-50 rotate-3 scale-105 shadow-[0_30px_60px_rgba(0,0,0,0.4)] ring-2 ring-[var(--column-color,#C448FA)] ring-offset-2 ring-offset-[#09090B]"
                 )}
                 style={{
                     borderColor: "var(--column-color-soft, rgba(255,255,255,0.1))",

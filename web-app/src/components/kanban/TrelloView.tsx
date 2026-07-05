@@ -97,7 +97,7 @@ export function TrelloView({
             c.id === columnId ? { ...c, wip_limit: wipLimit } : c
         ));
         try {
-            const url = `/api/kanban/columns/${columnId}${companyId ? `?companyId=${companyId}` : ''}`;
+            const url = `/api/kanban/columns/${columnId}${companyId ? `?companyId=${companyId}` : '?mode=personal'}`;
             const res = await fetch(url, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -133,7 +133,7 @@ export function TrelloView({
         setCards(prev => prev.filter(c => c.column_id !== columnId));
 
         try {
-            const url = `/api/kanban/columns/${columnId}${companyId ? `?companyId=${companyId}` : ''}`;
+            const url = `/api/kanban/columns/${columnId}${companyId ? `?companyId=${companyId}` : '?mode=personal'}`;
             const res = await fetch(url, { method: 'DELETE' });
             const result = await res.json();
             if (!result.success) throw new Error(result.error);

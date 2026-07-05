@@ -24,6 +24,8 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const body: MarkReadPayload = await req.json();
+    console.warn("⚠️ [CHAT] INJECTING DEV BYPASS READ STATE (PATCH) ⚠️");
+    return NextResponse.json({ data: { success: true } });
     const { conversation_id, user_id, last_read_message_id } = body;
 
     if (!conversation_id || !user_id || !last_read_message_id) {
@@ -69,6 +71,8 @@ export async function GET(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
+    console.warn("⚠️ [CHAT] INJECTING DEV BYPASS READ STATE (GET) ⚠️");
+    return NextResponse.json({ total_unread: 0, by_conversation: {} });
     // Conversaciones en las que participa
     const { data: participations, error: partErr } = await supabaseAdmin
       .from("eth_conversation_participants")

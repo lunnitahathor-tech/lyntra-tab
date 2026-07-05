@@ -1,9 +1,10 @@
 import "./globals.css";
 import { Providers } from "./providers";
+import { Metadata } from "next";
 
-export const metadata = {
-    title: "Lyntra Tesorería Inteligente",
-    description: "Enterprise Treasury Intelligence System",
+export const metadata: Metadata = {
+    title: "Lyntra Tablón Inteligente",
+    description: "Plataforma de gestión financiera y operativa.",
 };
 
 export default function RootLayout({

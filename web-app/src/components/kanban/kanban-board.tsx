@@ -151,10 +151,11 @@ export function KanbanBoard({ initialData, canEdit }: { initialData: BoardData; 
     }, [cards, selectedCompany, debouncedSearch, priorityFilter]);
 
     return (
-        <div className="flex flex-col h-[calc(100vh-10rem)] bg-white dark:bg-zinc-950/80 backdrop-blur-3xl border border-white/[0.06] rounded-[2.5rem] overflow-hidden select-none shadow-sm dark:shadow-[0_40px_100px_rgba(0,0,0,0.8)] relative">
+        <div className="flex flex-col h-[calc(100vh-8rem)] bg-slate-50/50 dark:bg-black/40 backdrop-blur-3xl border border-white/40 dark:border-white/10 rounded-[2.5rem] overflow-hidden select-none shadow-[0_8px_32px_rgba(31,38,135,0.07)] dark:shadow-[0_20px_80px_rgba(0,0,0,0.8)] relative">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#7c5cfc]/5 to-transparent pointer-events-none" />
 
             {/* ── ULTRA-COMPACT HEADER ── */}
-            <header className="h-14 border-b border-white/[0.06] bg-white dark:bg-black/40 flex items-center justify-between px-6 shrink-0 relative z-50">
+            <header className="h-16 border-b border-white/30 dark:border-white/10 bg-white/40 dark:bg-black/40 backdrop-blur-md flex items-center justify-between px-6 shrink-0 relative z-50">
                 <div className="flex items-center gap-5">
                     {/* Board indicator */}
                     <div className="flex items-center gap-2.5">

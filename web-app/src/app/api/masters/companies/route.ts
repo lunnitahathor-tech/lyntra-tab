@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
         // -------------------------------------------------------------
         // DEV BYPASS FAST PATH: Simulate Company Creation
         // -------------------------------------------------------------
-        if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+        if (process.env.KANBAN_DEV_BYPASS === "true") {
             console.warn("⚠️ [COMPANIES API] INJECTING DEV BYPASS FOR CREATION ⚠️");
             const newCompanyId = "mock-company-uuid-" + Math.random().toString(36).substring(2, 10);
             return NextResponse.json({

@@ -333,7 +333,7 @@ export function TaskDetailSheet({ card, isOpen, onClose, onUpdate, onDelete }: T
                                                 {localStartDate ? format(localStartDate, "PPP", { locale: es }) : "Sin fecha"}
                                             </Button>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-[#111]" align="start">
+                                        <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-white dark:bg-[#111] text-slate-800 dark:text-white" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={localStartDate}
@@ -360,7 +360,7 @@ export function TaskDetailSheet({ card, isOpen, onClose, onUpdate, onDelete }: T
                                                 {localDueDate ? format(localDueDate, "PPP", { locale: es }) : "Sin fecha"}
                                             </Button>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-[#111]" align="start">
+                                        <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-white dark:bg-[#111] text-slate-800 dark:text-white" align="start">
                                             <Calendar
                                                 mode="single"
                                                 selected={localDueDate}

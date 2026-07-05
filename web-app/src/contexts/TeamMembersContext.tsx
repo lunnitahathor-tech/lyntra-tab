@@ -35,7 +35,7 @@ export function TeamMembersProvider({ children }: { children: ReactNode }) {
             // 1. Get user_ids from company linkage
             const { data: linkages, error: linkError } = await supabase
                 .from("eth_user_companies")
-                .select("user_id, role_in_co") // Corregido: era role
+                .select("user_id, role_id")
                 .eq("company_id", activeCompanyId);
 
             if (linkError) throw linkError;
@@ -68,7 +68,7 @@ export function TeamMembersProvider({ children }: { children: ReactNode }) {
                     full_name: u.full_name || "Unknown",
                     avatar_url: u.avatar_url || undefined,
                     accent_color: settings?.accent_color || "#6366f1", // Default Indigo
-                    role: linkages.find((l: any) => l.user_id === u.id)?.role_in_co || "member",
+                    role: linkages.find((l: any) => l.user_id === u.id)?.role_id || "member",
                     security_level: u.security_level || 1,
                 };
             });

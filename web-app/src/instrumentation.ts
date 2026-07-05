@@ -1,5 +1,5 @@
 export async function register() {
-    if (process.env.NODE_ENV === 'development' || process.env.KANBAN_DEV_BYPASS === 'true') {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
         const originalFetch = global.fetch;
 
         global.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {

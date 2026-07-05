@@ -408,7 +408,7 @@ export function TaskSheet({ isOpen, onClose, onSuccess, columnId, boardId, compa
                                             {startDate ? format(startDate, "PPP", { locale: es }) : <span>Seleccionar...</span>}
                                         </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-[#111]" align="start">
+                                    <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-white dark:bg-[#111] text-slate-800 dark:text-white" align="start">
                                         <Calendar
                                             mode="single"
                                             selected={startDate}
@@ -435,7 +435,7 @@ export function TaskSheet({ isOpen, onClose, onSuccess, columnId, boardId, compa
                                             {dueDate ? format(dueDate, "PPP", { locale: es }) : <span>Seleccionar...</span>}
                                         </Button>
                                     </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-[#111]" align="start">
+                                    <PopoverContent className="w-auto p-0 border-slate-300 dark:border-white/10 shadow-2xl rounded-2xl bg-white dark:bg-[#111] text-slate-800 dark:text-white" align="start">
                                         <Calendar
                                             mode="single"
                                             selected={dueDate}
@@ -474,7 +474,7 @@ export function TaskSheet({ isOpen, onClose, onSuccess, columnId, boardId, compa
                                                 <Plus size={14} />
                                             </Button>
                                         </PopoverTrigger>
-                                        <PopoverContent className="w-[240px] p-2 border-slate-300 dark:border-white/10 bg-[#111] shadow-2xl rounded-xl" align="start">
+                                        <PopoverContent className="w-[240px] p-2 border-slate-300 dark:border-white/10 bg-white dark:bg-[#111] text-slate-800 dark:text-white shadow-2xl rounded-xl" align="start">
                                             <div className="space-y-1 max-h-[200px] overflow-y-auto custom-scrollbar">
                                                 {members.map(m => (
                                                     <div

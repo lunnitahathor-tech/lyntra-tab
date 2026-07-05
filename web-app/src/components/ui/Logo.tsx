@@ -76,7 +76,7 @@ export function Logo({ className, width, height, size = 32, withText = false }: 
                         LYNTRA
                     </span>
                     <span className="text-[7px] font-bold uppercase tracking-[0.2em] text-[#9F7AEA] leading-none mt-1 ml-0.5">
-                        tesorería inteligente
+                        tablón inteligente
                     </span>
                 </div>
             )}

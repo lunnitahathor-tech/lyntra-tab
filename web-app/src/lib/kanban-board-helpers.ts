@@ -11,11 +11,12 @@ export async function getOrCreatePersonalBoard(
 ): Promise<{ board: { id: string; company_id: string }; columnId: string }> {
 
     // 1. Buscar tablero personal existente
-    const { data: existingBoard } = await supabase
+    // As per new rules, a personal board is identified by its settings->board_type and created_by
+    const { data: existingBoard, error: findError } = await supabase
         .from("eth_kanban_boards")
         .select("id, company_id")
         .eq("created_by", userId)
-        .ilike("name", "%PERSONAL%")
+        .contains("settings", { board_type: "personal_board" })
         .eq("is_active", true)
         .maybeSingle();
 
@@ -64,9 +65,19 @@ export async function getOrCreatePersonalBoard(
         .insert({
             created_by: userId,
             company_id: membership.company_id,
-            name: "PERSONAL WORKSPACE",
+            name: "Mi Tablón",
             is_active: true,
-            settings: { default_view: "kanban" }
+            settings: { 
+                board_type: "personal_board",
+                board_owner_user_id: userId,
+                visibility_mode: "private",
+                shared_with_users: [],
+                can_edit_shared_notes: false,
+                show_completed_notes: true,
+                default_view: "corkboard",
+                sort_mode: "manual",
+                group_mode: "none"
+            }
         })
         .select("id, company_id")
         .single();

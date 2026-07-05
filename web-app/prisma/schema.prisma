@@ -311,6 +311,8 @@ model KanbanBoard {
   is_active  Boolean  @default(true)
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
+  created_by String?  @db.Uuid
+  settings   Json?
 
   company Company        @relation(fields: [company_id], references: [id])
   columns KanbanColumn[]
@@ -347,6 +349,7 @@ model KanbanCard {
   archived           Boolean        @default(false)
   assignee_user_id   String?        @db.Uuid
   created_by_user_id String         @db.Uuid
+  metadata           Json?
   created_at         DateTime       @default(now())
   updated_at         DateTime       @updatedAt
 

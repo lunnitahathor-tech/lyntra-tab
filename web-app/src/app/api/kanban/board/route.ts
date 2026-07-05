@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
     // -------------------------------------------------------------
     // DEV BYPASS FAST PATH: Avoid Supabase timeout in local offline sandbox
     // -------------------------------------------------------------
-    if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
       console.warn("⚠️ [KANBAN] INJECTING DEV BYPASS BOARD (Fast path) ⚠️");
       return NextResponse.json({
         success: true,
@@ -159,7 +159,7 @@ export async function GET(req: NextRequest) {
       if (!uid) {
         return jsonError("Authentication required for Personal Workspace. Please ensure you are logged in.", 401);
       }
-      query = query.eq("created_by", uid).ilike("name", "%PERSONAL%");
+      query = query.eq("created_by", uid).contains("settings", { board_type: "personal_board" });
     } else {
       // Si llegamos aquí, validamos que companyId sea un UUID válido o al menos no sea un placeholder ruidoso
       if (!companyId || companyId === "undefined" || companyId === "null") {

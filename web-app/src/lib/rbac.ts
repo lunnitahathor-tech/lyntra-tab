@@ -155,10 +155,10 @@ export const getAuthenticatedUser = async (req?: Request | NextRequest): Promise
     // -------------------------------------------------------------
     // DEV BYPASS FAST PATH: Avoid Supabase timeout in local offline sandbox
     // -------------------------------------------------------------
-    if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
         console.warn("⚠️ [RBAC] INJECTING DEV BYPASS USER (Fast path) ⚠️");
         return {
-            id: "dev-bypass-id",
+            id: "00000000-0000-0000-0000-000000000000",
             email: "dev@lyntra.com",
             fullName: "Local Developer",
             role: "Super Admin",

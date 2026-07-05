@@ -35,10 +35,19 @@ export async function PATCH(
     const { searchParams } = new URL(req.url);
     const companyIdRaw = searchParams.get("companyId") || req.cookies.get("company_id")?.value;
     const companyId = (companyIdRaw && companyIdRaw !== "all") ? companyIdRaw : null;
-    if (!companyId) return jsonFail("companyId is required", 400);
+    const isPersonal = searchParams.get("mode") === "personal";
+    if (!companyId && !isPersonal) return jsonFail("companyId is required", 400);
 
     try {
         const body = await req.json().catch(() => ({}));
+
+        // Si es un ID de prueba (dev-bypass), simulamos el éxito
+        const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        if (!uuidRegex.test(id)) {
+            console.log(`[KANBAN][COLUMN][PATCH] DEV BYPASS: Ignoring update for mock id: ${id}`);
+            return jsonOk({ id, ...body });
+        }
+
         const supabase = getSupabaseAdmin();
 
         // Solo admins pueden cambiar configuración de columnas
@@ -89,6 +98,13 @@ export async function DELETE(
     if (!companyId) return jsonFail("companyId is required", 400);
 
     try {
+        // Si es un ID de prueba (dev-bypass), simulamos el éxito
+        const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        if (!uuidRegex.test(id)) {
+            console.log(`[KANBAN][COLUMN][DELETE] DEV BYPASS: Ignoring delete for mock id: ${id}`);
+            return jsonOk({ id });
+        }
+
         const supabase = getSupabaseAdmin();
 
         // Only admins (level 9+) can delete columns

@@ -91,13 +91,29 @@ function slugFromJwt(request: Request): string | null {
  */
 export async function resolveTenant(request: Request): Promise<TenantContext | null> {
     // 1. Determine slug using priority order
-    const slug =
+    let slug =
         slugFromSubdomain(request) ||
         slugFromHeader(request) ||
         slugFromJwt(request);
 
+    // [Fallback for Single-Tenant / Local Development]
     if (!slug) {
-        return null;
+        if (process.env.NODE_ENV === 'development' || !process.env.NEXT_PUBLIC_LYNTRA_SUPABASE_URL) {
+            slug = 'default';
+        } else {
+            return null;
+        }
+    }
+
+    // [Fallback to Local ENV if Master DB is not configured]
+    if (!process.env.NEXT_PUBLIC_LYNTRA_SUPABASE_URL) {
+        return {
+            tenantId: 'default-tenant-id',
+            slug: slug,
+            supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
+            supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '',
+            supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+        };
     }
 
     // 2. Fetch tenant from Lyntra master DB

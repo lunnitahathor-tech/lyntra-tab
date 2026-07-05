@@ -1,72 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  /* Layout & Global */
-  --color-background: var(--bg-app);
-  --color-foreground: var(--text-primary);
-  
-  /* Semantic Text */
-  --color-prim: var(--text-primary);
-  --color-sec: var(--text-secondary);
-  --color-tert: var(--text-tertiary);
-  --color-mut: var(--text-muted);
-  --color-hint: var(--text-hint);
-  
-  /* Surfaces & Cards (Shadcn Compatible) */
-  --color-surf: var(--bg-surface);
-  --color-surf-2: var(--bg-surface-2);
-  --color-card: var(--bg-card);
-  --color-card-bg: var(--bg-card);
-  --color-card-foreground: var(--text-primary);
-  --color-popover: var(--bg-surface);
-  --color-popover-foreground: var(--text-primary);
-  --color-muted: var(--bg-surface-2);
-  --color-muted-foreground: var(--text-muted);
-  --color-accent: var(--bg-accent-soft);
-  --color-accent-foreground: var(--accent-primary);
-  
-  /* Sidebar */
-  --color-sidebar: var(--bg-sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  
-  /* Form Elements */
-  --color-input: var(--bg-input);
-  --color-border: var(--border-default);
-  --color-border-strong: var(--border-strong);
-  --color-border-subtle: var(--border-subtle);
-  --color-ring: var(--focus-ring);
-  
-  /* Brand / Accents */
-  --color-primary: var(--accent-primary);
-  --color-primary-foreground: var(--text-on-accent);
-  
-  /* States */
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-destructive: var(--danger);
-  --color-info: var(--info);
-  
-  /* Radii */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
   --radius: 0.75rem;
@@ -132,6 +71,7 @@
   --violet-glow: rgba(124, 92, 252, 0.06);
   --violet-text: #6D4AE0;
   --grid-line: rgba(15, 23, 42, 0.05);
+  --icon-operational: #EAB308; /* Amber-500 for better visibility in light mode */
 
   /* ═══════════════════════════════════════════
      LEGACY / SHADCN COMPATIBILITY (LIGHT)
@@ -157,15 +97,17 @@
   --ring: var(--accent-primary);
 
   --sidebar-background: var(--bg-sidebar);
-  --sidebar-foreground: #FFFFFF;
-  --sidebar-primary: #FFFFFF;
-  --sidebar-primary-foreground: var(--bg-sidebar);
-  --sidebar-accent: rgba(255, 255, 255, 0.1);
+  --sidebar-foreground: #0F172A; /* Fixed for light mode bg-white */
+  --sidebar-primary: #7C5CFC;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(15, 23, 42, 0.05);
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: rgba(255, 255, 255, 0.1);
 
   /* Fonts */
   --font-display: 'Syne', 'Inter', sans-serif;
+  --font-handwriting: 'Caveat', cursive;
+  --font-modern: 'Plus Jakarta Sans', sans-serif;
 }
 
 .dark {
@@ -230,6 +172,7 @@
   --violet-glow: rgba(124, 92, 252, 0.1);
   --violet-text: #A78BFA;
   --grid-line: rgba(255, 255, 255, 0.05);
+  --icon-operational: #FFFF00; /* Vibrant yellow for dark mode */
 
   /* ═══════════════════════════════════════════
      LEGACY / SHADCN COMPATIBILITY (DARK)

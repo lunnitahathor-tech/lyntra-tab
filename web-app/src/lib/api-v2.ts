@@ -12,7 +12,7 @@ export async function getCompanyIds(userId: string, requestedIds?: string) {
     // -------------------------------------------------------------
     // DEV BYPASS FAST PATH: Avoid Prisma crash in offline sandbox
     // -------------------------------------------------------------
-    if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
         console.warn("⚠️ [API V2] INJECTING DEV BYPASS FOR getCompanyIds ⚠️");
         return ["dev-company-1", "dev-company-2"];
     }
@@ -30,7 +30,7 @@ export async function getBankingOverview(companyIds: string[]) {
     // -------------------------------------------------------------
     // DEV BYPASS FAST PATH: Avoid Prisma crash in offline sandbox
     // -------------------------------------------------------------
-    if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+    if (process.env.KANBAN_DEV_BYPASS === "true") {
         console.warn("⚠️ [API V2] INJECTING DEV BYPASS FOR getBankingOverview ⚠️");
         return {
             kpis: {

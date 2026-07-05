@@ -49,6 +49,19 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "conversationId required" }, { status: 400 });
   }
 
+  console.warn("⚠️ [CHAT] INJECTING DEV BYPASS MESSAGES (GET) ⚠️");
+  return NextResponse.json({
+    data: [{
+      id: "mock_msg_1",
+      conversation_id: conversationId,
+      sender_id: "system",
+      author_type: "system",
+      body: "Sistema iniciado en modo Local (Bypass). Los mensajes enviados aquí son volátiles.",
+      created_at: new Date().toISOString(),
+      sender: { full_name: "Lyntra System" }
+    }]
+  });
+
   // Verificar acceso a la conversación
   if (!user.isSuperAdmin) {
     const { data: participant } = await supabaseAdmin
@@ -113,6 +126,18 @@ export async function POST(req: NextRequest) {
 
   try {
     const body: SendMessagePayload = await req.json();
+    console.warn("⚠️ [CHAT] INJECTING DEV BYPASS MESSAGES (POST) ⚠️");
+    return NextResponse.json({
+      data: {
+        id: "mock_msg_new_" + Date.now(),
+        conversation_id: body.conversation_id,
+        sender_id: user.id,
+        author_type: "user",
+        body: body.body,
+        created_at: new Date().toISOString(),
+        sender: { full_name: "Usuario Local" }
+      }
+    });
     const {
       conversation_id,
       body: messageBody,

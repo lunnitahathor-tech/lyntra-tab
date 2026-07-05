@@ -30,7 +30,7 @@ let mockProfileData = {
 
 export async function GET() {
     try {
-        if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+        if (process.env.KANBAN_DEV_BYPASS === "true") {
             console.warn("⚠️ [PROFILE] INJECTING DEV BYPASS PROFILE ⚠️");
             return NextResponse.json({
                 success: true,
@@ -170,7 +170,7 @@ export async function POST(req: Request) {
         // -------------------------------------------------------------
         // DEV BYPASS FAST PATH: Local Sandbox Mock Data
         // -------------------------------------------------------------
-        if (process.env.NODE_ENV === "development" || process.env.KANBAN_DEV_BYPASS === "true") {
+        if (process.env.KANBAN_DEV_BYPASS === "true") {
             console.warn("⚠️ [PROFILE] INJECTING DEV BYPASS MOCK SAVE ⚠️");
             
             const { name, email, role, department, accent_color, avatar_id, metadata: bodyMetadata } = body;

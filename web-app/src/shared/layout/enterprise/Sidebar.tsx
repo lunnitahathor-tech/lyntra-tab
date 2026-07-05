@@ -1,15 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import {
-    LayoutDashboard, Kanban, Calendar, CheckSquare, PieChart, History,
-    FileText, CreditCard, Wallet, TrendingUp, ShieldAlert, Globe, Layers,
-    Settings, ChevronLeft, ChevronRight, Users, Activity, Cpu,
-    Briefcase, AlertTriangle, MessageSquare, Sparkles,
-    FileSpreadsheet, ShieldCheck, Box,
-    Building2, Landmark, Zap, BadgeCheck, Search,
-    Database, Cable, RefreshCw,
-    FolderTree, Coins, Server, ActivitySquare
+    Kanban, Calendar, CheckSquare, MessageSquare,
+    FolderTree, FileText, Landmark, Building2, Users, Zap, ShieldAlert,
+    Settings, ChevronLeft, ChevronRight, ShieldCheck, Radar
 } from "lucide-react";
 import { SidebarItem } from "./SidebarItem";
 import { cn } from "@/lib/utils";
@@ -23,62 +18,24 @@ export function Sidebar() {
     const { user } = useUser();
     const pathname = usePathname();
     const [isCollapsed, setIsCollapsed] = useState(false);
-    const [expandedMenus, setExpandedMenus] = useState<string[]>([]);
 
-    const toggleMenu = (id: string) => {
-        setExpandedMenus(prev => {
-            const isExpanding = !prev.includes(id);
-            if (isExpanding) {
-                setIsCollapsed(false);
-                return [...prev, id];
-            } else {
-                return prev.filter(m => m !== id);
-            }
-        });
-    };
-
-    const isExpanded = (id: string) => expandedMenus.includes(id);
-
-    const navConfig = useMemo(() => [
-        {
-            id: "operativa",
-            label: "Operativa",
-            icon: Box,
-            color: "#FFFF00",
-            permission: { module: "operational", action: "operational.view" },
-            items: [
-                { label: "Kanban Board", href: "/operativa/kanban", icon: Kanban },
-                { label: "Calendario", href: "/operativa/calendar", icon: Calendar },
-                { label: "Chat Interno", href: "/operativa/chat", icon: MessageSquare },
-                { label: "Tareas", href: "/operativa/tareas", icon: CheckSquare },
-                { label: "Archivo Documental", href: "/operativa/documental", icon: FolderTree },
-                { label: "Presupuestos", href: "/operativa/presupuestos", icon: FileText },
-            ]
-        },
-        {
-            id: "gobierno-maestros",
-            label: "Gobierno & Maestros",
-            icon: Landmark,
-            color: "#FF5F1F",
-            permission: { module: "admin", action: "users.manage" },
-            items: [
-                { label: "Visión General", href: "/gobierno-maestros", icon: ShieldCheck, exact: true },
-                { label: "Estructura del Grupo", href: "/gobierno-maestros/empresa", icon: Building2, permission: { module: "governance", action: "companies.manage" } },
-                { label: "Usuarios", href: "/gobierno-maestros/users", icon: Users, permission: { module: "users", action: "users.view" } },
-                { label: "Automatización", href: "/gobierno-maestros/automation", icon: Zap, permission: { module: "automation", action: "automation.view" } },
-                { label: "Roles y Permisos", href: "/gobierno-maestros/roles-permisos", icon: ShieldAlert, permission: { module: "admin", action: "users.manage" } },
-            ]
-        }
-    ], []);
-
-    React.useEffect(() => {
-        const currentSection = navConfig.find(section =>
-            section.items.some(item => pathname.startsWith(item.href))
-        );
-        if (currentSection && !expandedMenus.includes(currentSection.id)) {
-            setExpandedMenus(prev => [...prev, currentSection.id]);
-        }
-    }, [expandedMenus, navConfig, pathname]);
+    // Menú completamente plano
+    const flatMenu = [
+        { id: "pizarra", label: "Pizarra", href: "/pizarra", icon: Radar, color: "#C448FE" },
+        { id: "kanban", label: "Kanban Board", href: "/operativa/kanban", icon: Kanban, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        { id: "calendar", label: "Calendario", href: "/operativa/calendar", icon: Calendar, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        { id: "chat", label: "Chat Interno", href: "/operativa/chat", icon: MessageSquare, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        { id: "tareas", label: "Tareas", href: "/operativa/tareas", icon: CheckSquare, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        { id: "documental", label: "Archivo Documental", href: "/operativa/documental", icon: FolderTree, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        { id: "presupuestos", label: "Presupuestos", href: "/operativa/presupuestos", icon: FileText, color: "var(--icon-operational)", permission: { module: "operational", action: "operational.view" } },
+        
+        // Items de Gobierno & Maestros (también planos o como separador, los ponemos planos)
+        { id: "gobierno", label: "Gobierno & Maestros", href: "/gobierno-maestros", icon: ShieldCheck, color: "#FF5F1F", permission: { module: "admin", action: "users.manage" }, exact: true },
+        { id: "empresa", label: "Estructura del Grupo", href: "/gobierno-maestros/empresa", icon: Building2, color: "#FF5F1F", permission: { module: "governance", action: "companies.manage" } },
+        { id: "users", label: "Usuarios", href: "/gobierno-maestros/users", icon: Users, color: "#FF5F1F", permission: { module: "users", action: "users.view" } },
+        { id: "automation", label: "Automatización", href: "/gobierno-maestros/automation", icon: Zap, color: "#FF5F1F", permission: { module: "automation", action: "automation.view" } },
+        { id: "roles", label: "Roles y Permisos", href: "/gobierno-maestros/roles-permisos", icon: ShieldAlert, color: "#FF5F1F", permission: { module: "admin", action: "users.manage" } },
+    ];
 
     return (
         <aside className={cn(
@@ -91,13 +48,7 @@ export function Sidebar() {
             </div>
 
             <button 
-                onClick={() => {
-                    const nextCollapsed = !isCollapsed;
-                    setIsCollapsed(nextCollapsed);
-                    if (nextCollapsed) {
-                        setExpandedMenus([]);
-                    }
-                }} 
+                onClick={() => setIsCollapsed(!isCollapsed)} 
                 className="absolute -right-3 top-12 h-6 w-6 rounded-full bg-primary border border-white/20 flex items-center justify-center text-primary-foreground z-[60] hover:scale-110 transition-transform"
             >
                 {isCollapsed ? <ChevronRight size={12} strokeWidth={3} /> : <ChevronLeft size={12} strokeWidth={3} />}
@@ -108,63 +59,35 @@ export function Sidebar() {
             </div>
 
             <nav className="flex-1 overflow-y-auto no-scrollbar scroll-smooth px-3 space-y-2 pb-24 relative z-10 custom-scrollbar">
-                {navConfig.map((section: any) => {
-                    if (section.permission && !hasPermission(user, section.permission.module, section.permission.action)) {
+                {flatMenu.map((item) => {
+                    if (item.permission && !hasPermission(user, item.permission.module, item.permission.action)) {
                         return null;
                     }
 
-                    const filteredItems = section.items.filter((item: any) => {
-                        if (item.permission) {
-                            return hasPermission(user, item.permission.module, item.permission.action);
-                        }
-                        return true;
-                    });
-
-                    if (filteredItems.length === 0) return null;
-
                     return (
-                        <div key={section.id} className="space-y-1">
+                        <div key={item.id} className="space-y-1">
                             {isCollapsed ? (
-                                <div 
-                                    onClick={() => toggleMenu(section.id)}
+                                <Link 
+                                    href={item.href}
                                     className={cn(
                                         "w-full h-12 flex items-center justify-center rounded-xl cursor-pointer transition-all hover:bg-accent-soft bg-surface-2 group",
-                                        pathname.startsWith('/' + section.items[0].href.split('/')[1]) && "bg-accent-soft shadow-lg border border-primary/20"
+                                        pathname === item.href && "bg-accent-soft shadow-lg border border-primary/20"
                                     )}
+                                    title={item.label}
                                 >
-                                    <section.icon size={22} strokeWidth={2.5} style={{ color: section.color }} className="group-hover:scale-110 transition-transform" />
-                                </div>
+                                    <item.icon size={22} strokeWidth={2.5} style={{ color: item.color }} className="group-hover:scale-110 transition-transform" />
+                                </Link>
                             ) : (
-                                <>
-                                    <SidebarItem
-                                        id={section.id}
-                                        label={section.label}
-                                        href="#"
-                                        icon={section.icon}
-                                        iconColor={section.color}
-                                        isCollapsed={false}
-                                        hasDropdown
-                                        isExpanded={isExpanded(section.id)}
-                                        onToggle={() => toggleMenu(section.id)}
-                                    />
-                                    {isExpanded(section.id) && (
-                                        <div className="space-y-1 mt-1 border-l border-border-subtle ml-6">
-                                            {filteredItems.map((item) => (
-                                                <SidebarItem
-                                                    key={item.label}
-                                                    id={item.label.toLowerCase().replace(/ /g, '-')}
-                                                    label={item.label}
-                                                    href={item.href}
-                                                    icon={item.icon}
-                                                    iconColor={section.color}
-                                                    isCollapsed={false}
-                                                    level={1}
-                                                    exact={(item as any).exact}
-                                                />
-                                            ))}
-                                        </div>
-                                    )}
-                                </>
+                                <SidebarItem
+                                    id={item.id}
+                                    label={item.label}
+                                    href={item.href}
+                                    icon={item.icon}
+                                    iconColor={item.color}
+                                    isCollapsed={false}
+                                    hasDropdown={false}
+                                    exact={item.exact}
+                                />
                             )}
                         </div>
                     );
