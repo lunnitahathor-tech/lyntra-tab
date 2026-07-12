@@ -84,3 +84,6 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 .vercel
+.env.test
+/scripts/logs/
+/reports/

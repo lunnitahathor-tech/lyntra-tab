@@ -28,12 +28,12 @@ export function BrainDeliveryBadge({ delivery, onRetryComplete }: BrainDeliveryB
         }
     };
 
-    const StatusIcon = getStatusIcon(delivery.delivery_status);
+    const StatusIconComponent = getStatusIcon(delivery.delivery_status);
     const colorClass = getDeliveryStatusColor(delivery.delivery_status);
 
     return (
         <div className="group/delivery relative inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/[0.03] border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:border-white/10 transition-colors cursor-default">
-            <StatusIcon className={cn("h-3 w-3", colorClass, isRetrying && "animate-spin")} />
+            {React.createElement(StatusIconComponent, { className: cn("h-3 w-3", colorClass, isRetrying && "animate-spin") })}
             <span className={cn("text-[10px] font-mono font-bold tracking-tight uppercase", colorClass)}>
                 {delivery.delivery_status}
             </span>

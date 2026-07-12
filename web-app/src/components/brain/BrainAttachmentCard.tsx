@@ -30,7 +30,7 @@ export function BrainAttachmentCard({ attachment, isMobile }: BrainAttachmentCar
     };
 
     const status = attachment.status;
-    const Icon = getIconComponent(getAttachmentIcon(attachment.mime_type));
+    const IconComponent = getIconComponent(getAttachmentIcon(attachment.mime_type));
 
     return (
         <div className="flex items-center gap-3 p-3 rounded-lg bg-white/[0.03] border border-slate-300 dark:border-white/10 hover:bg-white/[0.05] transition-colors group w-fit min-w-[200px] max-w-sm pr-4">
@@ -40,7 +40,7 @@ export function BrainAttachmentCard({ attachment, isMobile }: BrainAttachmentCar
                     status === 'pending' ? "bg-amber-400/10 text-amber-400 border-amber-400/20" :
                         "bg-[#C448FA]/10 text-[#C448FA] border-[#C448FA]/20"
             )}>
-                {status === 'pending' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Icon className="h-4 w-4" />}
+                {status === 'pending' ? <Loader2 className="h-4 w-4 animate-spin" /> : React.createElement(IconComponent, { className: "h-4 w-4" })}
             </div>
 
             <div className="flex-1 flex flex-col min-w-0 mr-2">

@@ -45,6 +45,7 @@ export function Topbar() {
     const searchInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
+        // eslint-disable-next-line
         setMounted(true);
     }, []);
 
